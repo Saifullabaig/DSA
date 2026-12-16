@@ -1,3 +1,12 @@
+/**
+ * Problem: Number of Ways to Arrive at Destination
+ *          (https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/)
+ * Approach: Dijkstra from node 0 that also counts shortest paths. When an edge gives a strictly
+ *           shorter distance, the neighbour inherits ways[node]; when it gives an equal distance,
+ *           ways[node] is added to the neighbour's count (mod 1e9+7). Distances are kept as long
+ *           because path sums can exceed int.
+ * Time: O(E log V)  Space: O(V + E)
+ */
 class Solution {
     public class Pair{
         int node;
@@ -32,10 +41,12 @@ class Solution {
                 int newNode = np.node;
                 long newD = np.d;
                 if(d+newD < dist[newNode]){
+                    // Found a strictly shorter path: previous counts for newNode are no longer shortest
                     ways[newNode] = ways[node];
                     dist[newNode] = d + newD;
                     pq.add(new Pair(newNode, d+newD));
                 }else if(d+newD == dist[newNode]){
+                    // Another shortest path of the same length: add its ways
                     ways[newNode] = (ways[newNode] + ways[node])%MOD;
                 }
             }

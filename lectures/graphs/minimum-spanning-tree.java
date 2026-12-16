@@ -33,6 +33,13 @@ public class Main{
 
 // User function Template for Java
 
+/**
+ * Problem: Minimum Spanning Tree (https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1)
+ * Approach: Prim's algorithm with a min-heap of (node, edge weight). Pop the cheapest edge; if its
+ *           node is already in the tree skip it, otherwise add the weight to the sum, mark the node
+ *           and push the edges to its unvisited neighbours.
+ * Time: O(E log E)  Space: O(V + E)
+ */
 class Solution{
     public static class Pair{
         int node;
@@ -74,6 +81,7 @@ class Solution{
 	        int node = pq.peek().node;
 	        int wt= pq.peek().distance;
 	        pq.remove();
+	        // Node already joined the tree through a cheaper edge; this heap entry is stale
 	        if(vis[node] == 1) continue;
 	        sum = sum+wt;
 	        vis[node] = 1;

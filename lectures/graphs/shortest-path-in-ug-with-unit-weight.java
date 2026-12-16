@@ -1,5 +1,12 @@
 import java.util.*;
 
+/**
+ * Problem: Single Source Shortest Path in an Undirected Graph with Unit Weights (Coding Ninjas:
+ *          https://www.codingninjas.com/studio/problems/single-source-shortest-path_8416371)
+ * Approach: With every edge of weight 1, plain BFS from the source gives shortest distances: a node
+ *           is enqueued whenever dist[node] + 1 improves it. Unreachable nodes are reported as -1.
+ * Time: O(V + E)  Space: O(V + E)
+ */
 public class Solution {
     public static int[] shortestPath(int n, int [][]edges, int src) {
         // Write your code here.

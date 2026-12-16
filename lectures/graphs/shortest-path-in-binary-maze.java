@@ -1,3 +1,11 @@
+/**
+ * Problem: Shortest Path in Binary Matrix
+ *          (https://leetcode.com/problems/shortest-path-in-binary-matrix/)
+ * Approach: BFS from the top-left cell over 0 cells in all 8 directions, carrying the path length
+ *           (counted in cells). Because BFS explores in order of distance, the first time the
+ *           bottom-right cell is reached gives the shortest clear path.
+ * Time: O(n * m)  Space: O(n * m)
+ */
 class Solution {
     public int shortestPathBinaryMatrix(int[][] grid) {
         if (grid[0][0] != 0) return -1;

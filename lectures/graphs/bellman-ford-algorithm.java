@@ -50,6 +50,15 @@ class DriverClass {
 *   S: source vertex to start traversing graph with
 *   V: number of vertices
 */
+/**
+ * Problem: Distance from the Source (Bellman-Ford Algorithm)
+ *          (https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1)
+ * Approach: Bellman-Ford. Initialise all distances to 1e8 (infinity) and relax every edge V - 1
+ *           times, which is enough for any shortest path with at most V - 1 edges. One extra
+ *           relaxation pass that still improves a distance proves a negative-weight cycle, in which
+ *           case {-1} is returned.
+ * Time: O(V * E)  Space: O(V)
+ */
 class Solution {
     static int[] bellman_ford(int V, ArrayList<ArrayList<Integer>> edges, int S) {
         // Write your code here
@@ -66,6 +75,7 @@ class Solution {
                 }
             }
         }
+        // V-th pass: if anything still relaxes, a negative cycle exists
         for(ArrayList<Integer> it: edges){
             int u = it.get(0);
             int v = it.get(1);

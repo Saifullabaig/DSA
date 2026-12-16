@@ -1,3 +1,10 @@
+/**
+ * Problem: Total Hamming Distance (https://leetcode.com/problems/total-hamming-distance/)
+ * Approach: Instead of comparing every pair, handle each bit position independently. If count1
+ *           numbers have the bit set and count0 = n - count1 do not, that bit contributes count0 *
+ *           count1 differing pairs; sum this over all 32 bits.
+ * Time: O(32 * n)  Space: O(1)
+ */
 class Solution {
     public int totalHammingDistance(int[] nums) {
         long ans = 0;

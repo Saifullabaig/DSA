@@ -30,6 +30,14 @@ class DriverClass {
 
 /*Complete the function below*/
 
+/**
+ * Problem: Detect Cycle in a Directed Graph
+ *          (https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1)
+ * Approach: DFS with two arrays: vis marks nodes ever visited and rec marks nodes on the current
+ *           recursion stack (path). Reaching a node that is both visited and still on the path is a
+ *           back edge, which means a cycle; rec is cleared on backtrack.
+ * Time: O(V + E)  Space: O(V) for the arrays and recursion stack
+ */
 class Solution {
     // Function to detect cycle in a directed graph.
     public boolean isCyclic(int V, ArrayList<ArrayList<Integer>> adj) {
@@ -54,6 +62,7 @@ class Solution {
                     return true;
                 }
             }
+            // Backtrack: node leaves the current DFS path
             rec[i] = 0;
         }
         else if(vis[i]==1 && rec[i] == 1){

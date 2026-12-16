@@ -1,3 +1,11 @@
+/**
+ * Problem: Course Schedule (https://leetcode.com/problems/course-schedule/)
+ * Approach: Cycle detection with Kahn's algorithm. Build a graph from each course to its
+ *           prerequisite, compute in-degrees and run BFS topological sort. All courses can be
+ *           finished exactly when the topological order contains every node, i.e. the graph has no
+ *           cycle.
+ * Time: O(V + E)  Space: O(V + E)
+ */
 class Solution {
     public boolean canFinish(int numCourses, int[][] prerequisites) {
         ArrayList<ArrayList<Integer>> adj = new ArrayList<>();

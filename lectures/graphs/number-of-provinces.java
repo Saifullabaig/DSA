@@ -1,3 +1,10 @@
+/**
+ * Problem: Number of Provinces (https://leetcode.com/problems/number-of-provinces/)
+ * Approach: Convert the adjacency matrix into adjacency lists, then count connected components:
+ *           every unvisited city starts a new DFS that marks its whole province, and each start
+ *           adds one to the count.
+ * Time: O(V^2) to scan the matrix  Space: O(V^2) for the adjacency lists in the worst case
+ */
 class Solution {
     public int findCircleNum(int[][] isConnected) {
         int V = isConnected.length;

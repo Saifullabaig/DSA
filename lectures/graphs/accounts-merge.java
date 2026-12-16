@@ -49,6 +49,14 @@ class DisjointSet {
     }
 }
 
+/**
+ * Problem: Accounts Merge (https://leetcode.com/problems/accounts-merge/)
+ * Approach: Disjoint Set Union over account indices. Map each email to the first account that owned
+ *           it; when an email is seen again, union the two accounts (union by size, find with path
+ *           compression). Then group every email under the ultimate parent of its owner, sort each
+ *           group and prefix it with the account name.
+ * Time: O(N * alpha(n) + N log N) where N is the total number of emails  Space: O(N)
+ */
 class Solution {
     public List<List<String>> accountsMerge(List<List<String>> accounts) {
         int n = accounts.size();
@@ -60,6 +68,7 @@ class Solution {
                 if(!mapMailNode.containsKey(mail)){
                     mapMailNode.put(mail, i);
                 }else{
+                    // Same email in two accounts -> they belong to the same person
                     ds.unionBySize(i, mapMailNode.get(mail));
                 }
             }

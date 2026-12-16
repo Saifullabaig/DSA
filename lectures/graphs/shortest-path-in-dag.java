@@ -1,6 +1,15 @@
 import java.util.ArrayList;
 import java.util.Stack;
 
+/**
+ * Problem: Shortest Path in DAG (Coding Ninjas:
+ *          https://www.codingninjas.com/studio/problems/shortest-path-in-dag_8381897)
+ * Approach: DFS topological sort pushes nodes onto a stack, then nodes are popped in topological
+ *           order and their outgoing edges relaxed from source 0. In a DAG every predecessor is
+ *           finalised before its successors, so one pass is enough. Unreachable nodes are reported
+ *           as -1.
+ * Time: O(V + E)  Space: O(V + E)
+ */
 public class Solution {
 
     public static class Pair{

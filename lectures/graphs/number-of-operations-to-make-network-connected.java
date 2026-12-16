@@ -1,3 +1,11 @@
+/**
+ * Problem: Number of Operations to Make Network Connected
+ *          (https://leetcode.com/problems/number-of-operations-to-make-network-connected/)
+ * Approach: Disjoint Set Union. While adding cables, a cable whose endpoints are already connected
+ *           is redundant and counted as a spare. With c components we need c - 1 moves, which is
+ *           possible only if there are at least c - 1 spare cables; otherwise return -1.
+ * Time: O((n + m) * alpha(n))  Space: O(n)
+ */
 class Solution {
     public class DisjointSet{
         ArrayList<Integer> rank = new ArrayList<>();
@@ -49,6 +57,7 @@ class Solution {
 
         int cntC = 0;
         for(int i=0;i<n;i++){
+            // Each root of the DSU represents one connected component
             if(ds.parent.get(i) == i) cntC++;
         }
         int ans = cntC-1;

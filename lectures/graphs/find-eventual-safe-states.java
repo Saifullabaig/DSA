@@ -1,3 +1,11 @@
+/**
+ * Problem: Find Eventual Safe States (https://leetcode.com/problems/find-eventual-safe-states/)
+ * Approach: Reverse every edge and run Kahn's topological sort. In the reversed graph a node's
+ *           in-degree is its original out-degree, so terminal nodes start in the queue; any node
+ *           whose outgoing edges all lead to safe nodes eventually reaches in-degree 0. Nodes on or
+ *           leading into cycles never do. The result is sorted at the end.
+ * Time: O(V + E + V log V)  Space: O(V + E)
+ */
 class Solution {
     public List<Integer> eventualSafeNodes(int[][] graph) {
         List<List<Integer>> revAdj = new ArrayList<>();
@@ -8,6 +16,7 @@ class Solution {
         }
         for(int i=0;i<V;i++){
             for(int it: graph[i]){
+                // Reverse edge i -> it; indegree[i] counts i's original out-edges
                 revAdj.get(it).add(i);
                 indegree[i]++;
             }

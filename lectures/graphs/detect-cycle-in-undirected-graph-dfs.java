@@ -1,6 +1,14 @@
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+/**
+ * Problem: Detect Cycle in an Undirected Graph (Coding Ninjas:
+ *          https://www.codingninjas.com/studio/problems/detect-cycle-in-an-undirected-graph-_758967)
+ * Approach: DFS from every unvisited vertex, passing along the parent. A visited neighbour other
+ *           than the parent closes a cycle; the parent check stops the edge we just came through
+ *           from being counted as one.
+ * Time: O(V + E)  Space: O(V) for the visited array and recursion stack
+ */
 public class Solution {
     static class Graph {
         boolean detectCycle(int V, List<List<Integer>> adj) {

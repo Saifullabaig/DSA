@@ -33,6 +33,12 @@ class GFG {
 // } Driver Code Ends
 
 
+/**
+ * Problem: BFS of Graph (https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1)
+ * Approach: Standard breadth-first search from vertex 0 with a queue. A vertex is marked visited
+ *           when it is enqueued, so each vertex is added to the answer exactly once in level order.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Solution {
     // Function to return Breadth First Traversal of given graph.
     public ArrayList<Integer> bfsOfGraph(int V, ArrayList<ArrayList<Integer>> adj) {

@@ -27,6 +27,14 @@ class GFG {
 // } Driver Code Ends
 
 
+/**
+ * Problem: Find the Number of Islands
+ *          (https://www.geeksforgeeks.org/problems/find-the-number-of-islands/1)
+ * Approach: Scan the grid; each unvisited land cell starts a BFS that marks its whole island as
+ *           visited, and each BFS start counts one island. Neighbours include all 8 directions
+ *           (diagonals connect land in this version).
+ * Time: O(m * n)  Space: O(m * n)
+ */
 class Solution {
     public class Pair{
         int first;

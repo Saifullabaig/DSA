@@ -1,3 +1,12 @@
+/**
+ * Problem: Rotting Oranges (https://leetcode.com/problems/rotting-oranges/)
+ * Approach: Multi-source BFS level by level from all initially rotten oranges; each level is one
+ *           minute. count_fresh counts every non-empty cell (fresh and rotten) and cnt counts cells
+ *           dequeued, so if they match every orange rotted and the minute count is returned,
+ *           otherwise -1. Note: this file holds only the method body; the class and method header
+ *           lines are missing.
+ * Time: O(rows * cols)  Space: O(rows * cols)
+ */
 if(grid == null || grid.length == 0) return 0;
         int rows = grid.length;
         int cols = grid[0].length;

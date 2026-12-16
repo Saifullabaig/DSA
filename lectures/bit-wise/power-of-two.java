@@ -1,3 +1,10 @@
+/**
+ * Problem: Power of Two (https://leetcode.com/problems/power-of-two/)
+ * Approach: A positive power of two has exactly one set bit, and n & (n - 1) clears the lowest set
+ *           bit, so the result is 0 only for powers of two. The commented-out block is an earlier
+ *           version that counted the set bits.
+ * Time: O(1)  Space: O(1)
+ */
 class Solution {
     public boolean isPowerOfTwo(int n) {
         // int count = 0;

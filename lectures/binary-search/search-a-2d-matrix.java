@@ -1,3 +1,10 @@
+/**
+ * Problem: Search a 2D Matrix (https://leetcode.com/problems/search-a-2d-matrix/)
+ * Approach: Runs an ordinary binary search on each row in turn and stops at the first row that
+ *           contains the target. (Because the matrix is globally sorted, a single binary search
+ *           over r * c indices would also work in O(log(r * c)).)
+ * Time: O(r log c)  Space: O(1)
+ */
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int r=matrix.length, c=matrix[0].length;

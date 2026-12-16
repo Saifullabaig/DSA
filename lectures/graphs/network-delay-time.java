@@ -1,3 +1,10 @@
+/**
+ * Problem: Network Delay Time (https://leetcode.com/problems/network-delay-time/)
+ * Approach: Dijkstra from source k with a min-heap of (node, distance). After all shortest
+ *           distances are known, the time for the signal to reach everyone is the largest distance;
+ *           if any node is still at infinity it is unreachable and the answer is -1.
+ * Time: O(E log V)  Space: O(V + E)
+ */
 class Solution {
     public class Pair{
         int first;

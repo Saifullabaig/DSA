@@ -47,6 +47,15 @@ class DisjointSet {
         }
     }
 }
+/**
+ * Problem: Most Stones Removed with Same Row or Column
+ *          (https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/)
+ * Approach: Disjoint Set Union where rows and columns are the nodes: row r is node r and column c
+ *           is node c + maxRow + 1, and each stone unions its row with its column. Every connected
+ *           component can be reduced to a single stone, so the answer is n minus the number of
+ *           components among the nodes that actually hold stones.
+ * Time: O(n * alpha(n) + maxRow + maxCol)  Space: O(maxRow + maxCol)
+ */
 class Solution {
 
     public int removeStones(int[][] stones) {
@@ -61,6 +70,7 @@ class Solution {
         HashMap<Integer, Integer> stoneNodes = new HashMap<>();
         for (int i = 0; i < n; i++) {
             int nodeRow = stones[i][0];
+            // Offset column ids so they don't collide with row ids
             int nodeCol = stones[i][1] + maxRow + 1;
             ds.unionBySize(nodeRow, nodeCol);
             stoneNodes.put(nodeRow, 1);

@@ -58,6 +58,13 @@ class Main {
 /*Complete the function below*/
 
 
+/**
+ * Problem: Topological Sort (https://www.geeksforgeeks.org/problems/topological-sort/1)
+ * Approach: Kahn's algorithm: compute in-degrees, enqueue all vertices with in-degree 0, and
+ *           repeatedly output a vertex and decrement its neighbours' in-degrees, enqueuing any that
+ *           reach 0.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Solution
 {
     //Function to return list containing vertices in Topological order. 

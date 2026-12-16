@@ -1,6 +1,14 @@
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+/**
+ * Problem: Detect Cycle in an Undirected Graph (Coding Ninjas:
+ *          https://www.codingninjas.com/studio/problems/detect-cycle-in-an-undirected-graph-_758967)
+ * Approach: BFS from every unvisited vertex (to cover all components), storing each node with the
+ *           parent it was reached from. Meeting an already visited neighbour that is not the parent
+ *           means that neighbour was reached by a second path, so the graph has a cycle.
+ * Time: O(V + E)  Space: O(V)
+ */
 public class Solution {
     static class Graph {
         boolean detectCycle(int V, List<List<Integer>> adj) {

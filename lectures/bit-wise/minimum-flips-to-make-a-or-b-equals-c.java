@@ -1,3 +1,11 @@
+/**
+ * Problem: Minimum Flips to Make a OR b Equal to c
+ *          (https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/)
+ * Approach: Examine one bit position at a time. If c's bit is 1, we need one flip only when both a
+ *           and b have 0 there; if c's bit is 0, every 1 in a or b at that position must be
+ *           flipped. Shift all three right until they are all zero.
+ * Time: O(32)  Space: O(1)
+ */
 class Solution {
     public int minFlips(int a, int b, int c) {
         int count = 0;

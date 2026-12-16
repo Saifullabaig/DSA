@@ -36,6 +36,14 @@ class GFG
 
 //User function template for JAVA
 
+/**
+ * Problem: Floyd Warshall
+ *          (https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1)
+ * Approach: Replace -1 (no edge) with a large INF and set the diagonal to 0, then for every
+ *           intermediate vertex k relax matrix[i][j] through k. Unreachable pairs are turned back
+ *           into -1 at the end. Works in place on the input matrix.
+ * Time: O(V^3)  Space: O(1) extra
+ */
 class Solution
 {
     public void shortest_distance(int[][] matrix)

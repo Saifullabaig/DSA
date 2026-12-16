@@ -1,3 +1,11 @@
+/**
+ * Problem: Longest Substring Without Repeating Characters
+ *          (https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+ * Approach: Variable-size sliding window with a HashSet of the characters in the window. When s[r]
+ *           is already in the window, shrink from the left until it is gone, then add s[r] and
+ *           update the best length r - l + 1.
+ * Time: O(n)  Space: O(min(n, alphabet))
+ */
 class Solution {
     public int lengthOfLongestSubstring(String s) {
         int n = s.length();

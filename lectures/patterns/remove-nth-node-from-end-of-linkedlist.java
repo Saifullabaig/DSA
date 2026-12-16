@@ -8,6 +8,14 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+/**
+ * Problem: Remove Nth Node From End of List
+ *          (https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+ * Approach: Fast/slow pointers starting from a dummy node. Move fast n steps ahead, then move both
+ *           until fast is at the last node; slow is now just before the node to delete, so unlink
+ *           slow.next. The dummy handles removing the head.
+ * Time: O(L)  Space: O(1)
+ */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
         ListNode start = new ListNode(0);

@@ -1,3 +1,9 @@
+/**
+ * Problem: Surrounded Regions (https://leetcode.com/problems/surrounded-regions/)
+ * Approach: Any 'O' connected to the border cannot be captured. DFS from every border 'O' marks
+ *           those safe cells, then every 'O' left unmarked is surrounded and flipped to 'X'.
+ * Time: O(n * m)  Space: O(n * m)
+ */
 class Solution {
     public void solve(char[][] mat) {
         int n = mat.length;

@@ -1,3 +1,11 @@
+/**
+ * Problem: Flood Fill (https://leetcode.com/problems/flood-fill/)
+ * Approach: DFS from (sr, sc) that recolours the current pixel and recurses into 4-directional
+ *           neighbours with the original colour. The extra check ans[nrow][ncol] != color stops
+ *           infinite recursion when the new colour equals the original one. The image is modified
+ *           in place (ans is the same array).
+ * Time: O(m * n)  Space: O(m * n) recursion depth in the worst case
+ */
 class Solution {
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
         int m = image.length;

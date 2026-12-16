@@ -1,3 +1,12 @@
+/**
+ * Problem: Word Ladder II (https://leetcode.com/problems/word-ladder-ii/)
+ * Approach: BFS over whole paths (each queue entry is a sequence of words). When the BFS moves to a
+ *           new level, the words used on the previous level are removed from the dictionary, so a
+ *           word can still appear in several shortest paths of the same length but never in a
+ *           longer path. Every path that ends at endWord with the shortest length is collected.
+ * Time: exponential in the worst case (it stores every shortest path), about O(N * L * 26) per
+ *       level for generating neighbours  Space: O(number of paths * path length)
+ */
 class Solution {
     public List<List<String>> findLadders(String beginWord, String endWord, List<String> wordList) {
         Set<String> st = new HashSet<>();
@@ -15,6 +24,7 @@ class Solution {
         List<List<String>> ans = new ArrayList<>();
         while(!q.isEmpty()){
             ArrayList<String> vec = q.poll();
+            // Entered a new BFS level: words used one level up can no longer be on a shortest path
             if(vec.size()>level){
                 level++;
                 for(String it: usedOnLevel){

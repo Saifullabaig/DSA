@@ -58,6 +58,13 @@ class Main {
 /*Complete the function below*/
 
 
+/**
+ * Problem: Topological Sort (https://www.geeksforgeeks.org/problems/topological-sort/1)
+ * Approach: DFS-based topological sort: after visiting all descendants of a node, push it onto a
+ *           stack. Popping the stack gives the vertices in reverse post-order, which is a valid
+ *           topological order.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Solution
 {
     //Function to return list containing vertices in Topological order. 

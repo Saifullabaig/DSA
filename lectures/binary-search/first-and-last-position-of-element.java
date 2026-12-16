@@ -1,3 +1,11 @@
+/**
+ * Problem: Find First and Last Position of Element in Sorted Array
+ *          (https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
+ * Approach: Two binary searches. The first records a match and keeps searching left (end = mid - 1)
+ *           to find the leftmost index; the second records a match and keeps searching right (start
+ *           = mid + 1) to find the rightmost index. Returns [-1, -1] if the target never matches.
+ * Time: O(log n)  Space: O(1)
+ */
 class Solution {
     public int[] searchRange(int[] nums, int target) {
         int start = 0, end = nums.length - 1;

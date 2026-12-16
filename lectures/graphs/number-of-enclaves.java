@@ -1,3 +1,10 @@
+/**
+ * Problem: Number of Enclaves (https://leetcode.com/problems/number-of-enclaves/)
+ * Approach: Multi-source BFS from every land cell on the border, marking all land reachable from
+ *           the edge. Land cells that remain unmarked can never walk off the grid, so they are
+ *           counted as enclaves.
+ * Time: O(n * m)  Space: O(n * m)
+ */
 class Solution {
     public class Pair{
         int first;

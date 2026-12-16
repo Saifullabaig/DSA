@@ -1,3 +1,11 @@
+/**
+ * Problem: Successful Pairs of Spells and Potions
+ *          (https://leetcode.com/problems/successful-pairs-of-spells-and-potions/)
+ * Approach: Sort potions, then for each spell binary-search the first potion whose product with the
+ *           spell reaches success; every potion from that index on also works, giving m - index
+ *           pairs. The product is computed in long to avoid overflow.
+ * Time: O((n + m) log m)  Space: O(1) extra besides the output (sorting aside)
+ */
 class Solution {
     public int[] successfulPairs(int[] spells, int[] potions, long success) {
         int n = spells.length;

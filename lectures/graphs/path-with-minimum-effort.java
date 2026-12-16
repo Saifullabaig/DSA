@@ -1,3 +1,11 @@
+/**
+ * Problem: Path With Minimum Effort (https://leetcode.com/problems/path-with-minimum-effort/)
+ * Approach: Dijkstra on the grid where a path's cost is the maximum absolute height difference
+ *           along it rather than the sum. The heap always expands the cell with the smallest effort
+ *           so far, so the first time the bottom-right cell is popped its effort is optimal; stale
+ *           entries are skipped.
+ * Time: O(n * m * log(n * m))  Space: O(n * m)
+ */
 class Solution {
     public class Tuple{
         int row;
@@ -35,6 +43,7 @@ class Solution {
                 int nrow = row + dx[i];
                 int ncol = col + dy[i];
                 if(nrow>=0 && nrow<n && ncol >= 0 && ncol<m){
+                    // Effort of a path = largest single step on it
                     int newDiff = Math.max(Math.abs(heights[row][col] - heights[nrow][ncol]), diff);
                     if(newDiff < dist[nrow][ncol]){
                         dist[nrow][ncol] = newDiff;

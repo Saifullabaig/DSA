@@ -1,3 +1,10 @@
+/**
+ * Problem: 01 Matrix (https://leetcode.com/problems/01-matrix/)
+ * Approach: Multi-source BFS. Every 0 cell is enqueued at distance 0 and every 1 cell is marked as
+ *           "unvisited" (vis = 1). BFS expands level by level, so the first time a 1 cell is
+ *           reached its step count is its distance to the nearest 0.
+ * Time: O(m * n)  Space: O(m * n)
+ */
 class Solution {
     class Node {
     int first;
@@ -20,6 +27,7 @@ class Solution {
                 if(mat[i][j] == 0){
                     q.add(new Node(i, j, 0));
                 }else{
+                // Here vis == 1 means "still needs a distance"; it is cleared to 0 when the cell is enqueued
                 vis[i][j] = 1;
                 }
             }

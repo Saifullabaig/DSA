@@ -55,6 +55,14 @@ class DriverClass
 //User function Template for Java
 
 
+/**
+ * Problem: Implementing Dijkstra's Algorithm
+ *          (https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1)
+ * Approach: Dijkstra's algorithm with a min-heap of (distance, node). Pop the closest node and
+ *           relax its edges, pushing a neighbour again whenever its distance improves. Stale heap
+ *           entries are harmless because they cannot improve any distance.
+ * Time: O(E log V)  Space: O(V + E)
+ */
 class Solution
 {
     public static class Pair{

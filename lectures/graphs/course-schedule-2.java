@@ -1,3 +1,11 @@
+/**
+ * Problem: Course Schedule II (https://leetcode.com/problems/course-schedule-ii/)
+ * Approach: Kahn's algorithm (BFS topological sort). Edges go from prerequisite to course, courses
+ *           with in-degree 0 are taken first, and removing a course lowers its dependants'
+ *           in-degrees. If fewer than numCourses nodes were output there is a cycle, so an empty
+ *           array is returned.
+ * Time: O(V + E)  Space: O(V + E)
+ */
 class Solution {
     public int[] findOrder(int numCourses, int[][] prerequisites) {
         ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
