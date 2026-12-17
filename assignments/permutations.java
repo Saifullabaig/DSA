@@ -1,3 +1,10 @@
+/**
+ * Problem: Permutations (https://leetcode.com/problems/permutations/)
+ * Approach: Backtracking by swapping: for position ind, swap each element from ind onwards into
+ *           that position, recurse on ind + 1 and swap back. When ind reaches n, copy the array as
+ *           one permutation.
+ * Time: O(n! * n)  Space: O(n) recursion besides the output
+ */
 class Solution {
     public List<List<Integer>> permute(int[] nums) {
         List<List<Integer>> ans = new ArrayList<>();

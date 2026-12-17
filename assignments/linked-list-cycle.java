@@ -9,6 +9,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Linked List Cycle (https://leetcode.com/problems/linked-list-cycle/)
+ * Approach: Floyd's tortoise and hare: slow moves one step and fast two. If there is a cycle they
+ *           must meet; if fast reaches the end there is none.
+ * Time: O(n)  Space: O(1)
+ */
 public class Solution {
     public boolean hasCycle(ListNode head) {
         if(head == null || head.next == null){

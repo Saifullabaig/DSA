@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Two Sum IV - Input is a BST (https://leetcode.com/problems/two-sum-iv-input-is-a-bst/)
+ * Approach: An inorder traversal gives the values sorted, then two pointers from both ends look for
+ *           a pair summing to k (move right in if the sum is too big, left in if too small).
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     ArrayList<Integer> list = new ArrayList<>();
     public boolean findTarget(TreeNode root, int k) {

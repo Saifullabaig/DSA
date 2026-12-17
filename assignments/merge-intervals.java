@@ -1,3 +1,10 @@
+/**
+ * Problem: Merge Intervals (https://leetcode.com/problems/merge-intervals/)
+ * Approach: Sort by start time. Keep a current [start, end]; an interval that starts at or before
+ *           end overlaps and extends end, otherwise the current interval is finished and a new one
+ *           begins.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
     public int[][] merge(int[][] intervals) {
         List<int[]> res = new ArrayList<>();

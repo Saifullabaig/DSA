@@ -1,3 +1,10 @@
+/**
+ * Problem: Word Search (https://leetcode.com/problems/word-search/)
+ * Approach: Backtracking DFS from every cell matching the first letter. Each step must match the
+ *           next letter; the cell is marked '@' while on the current path so it is not reused, and
+ *           restored afterwards.
+ * Time: O(m * n * 4^L) for a word of length L  Space: O(L) recursion
+ */
 class Solution {
     public boolean exist(char[][] board, String word) {
         int m = board.length;

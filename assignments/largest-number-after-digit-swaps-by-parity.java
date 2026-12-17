@@ -1,3 +1,12 @@
+/**
+ * Problem: Largest Number After Digit Swaps by Parity
+ *          (https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/)
+ * Approach: Digits can only be rearranged among the same parity. Collect even and odd digits into
+ *           two min-heaps, then rebuild from the least significant position, placing the smallest
+ *           remaining digit of the matching parity there; this leaves the largest digits in the
+ *           most significant positions.
+ * Time: O(d log d) for d digits  Space: O(d)
+ */
 class Solution {
     public int largestInteger(int num) {
         PriorityQueue<Integer> oddPq = new PriorityQueue<>();

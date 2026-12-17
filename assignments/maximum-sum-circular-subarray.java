@@ -1,3 +1,11 @@
+/**
+ * Problem: Maximum Sum Circular Subarray
+ *          (https://leetcode.com/problems/maximum-sum-circular-subarray/)
+ * Approach: Kadane for the maximum subarray and, in the same pass, for the minimum subarray. The
+ *           best wrapping subarray is total - minSum. If maxSum <= 0 every number is non-positive
+ *           and wrapping would give an empty subarray, so return maxSum.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int maxSubarraySumCircular(int[] nums) {
         int n = nums.length;

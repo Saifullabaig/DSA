@@ -1,3 +1,11 @@
+/**
+ * Problem: Remove All Adjacent Duplicates in String II
+ *          (https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/)
+ * Approach: Stack of (character, run count). A character equal to the top increments its count and
+ *           pops the run when it reaches k; otherwise it starts a new run. Rebuild the string from
+ *           the remaining runs (popped in reverse, then reversed).
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public class Pair{
         char ch;

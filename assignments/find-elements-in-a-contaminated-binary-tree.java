@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Find Elements in a Contaminated Binary Tree
+ *          (https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/)
+ * Approach: The constructor restores the values top-down: root = 0, left child = 2x + 1, right
+ *           child = 2x + 2. find then searches the whole tree with DFS. (Storing the values in a
+ *           HashSet would make find O(1).)
+ * Time: O(n) constructor, O(n) per find  Space: O(h) recursion
+ */
 class FindElements {
 
     TreeNode root;

@@ -2,6 +2,13 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 // Class to represent a graph using adjacency list
+/**
+ * Problem: Breadth First Search of a graph (GeeksforGeeks-style example program with its own main)
+ * Approach: Graph stored as an array of adjacency lists. BFS from startNode marks a vertex visited
+ *           when it is enqueued and prints vertices in the order they are dequeued, i.e. level by
+ *           level.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Graph {
     int vertices;
     LinkedList<Integer>[] adjList;

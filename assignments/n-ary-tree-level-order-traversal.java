@@ -17,6 +17,13 @@ class Node {
 };
 */
 
+/**
+ * Problem: N-ary Tree Level Order Traversal
+ *          (https://leetcode.com/problems/n-ary-tree-level-order-traversal/)
+ * Approach: BFS one level at a time (queue size at the start of the level), adding every child of
+ *           each polled node to the queue.
+ * Time: O(n)  Space: O(w) for the widest level
+ */
 class Solution {
     public List<List<Integer>> levelOrder(Node root) {
         List<List<Integer>> ans = new ArrayList<>();

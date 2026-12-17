@@ -1,3 +1,11 @@
+/**
+ * Problem: Longest Consecutive Sequence
+ *          (https://leetcode.com/problems/longest-consecutive-sequence/)
+ * Approach: Put all numbers in a HashSet. Only a number with no predecessor (num - 1 missing)
+ *           starts a sequence; from each start, count upward while the next number exists. Each
+ *           element is part of a count only once per start, so the total work is linear.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int longestConsecutive(int[] nums) {
         int n = nums.length;

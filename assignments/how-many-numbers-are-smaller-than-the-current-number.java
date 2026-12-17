@@ -1,3 +1,11 @@
+/**
+ * Problem: How Many Numbers Are Smaller Than the Current Number
+ *          (https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/)
+ * Approach: Sort a copy; the first index of a value in the sorted copy equals how many numbers are
+ *           smaller than it. Filling the map from right to left leaves the first index for
+ *           duplicates. The answer overwrites nums.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
     public int[] smallerNumbersThanCurrent(int[] nums) {
         int n = nums.length;

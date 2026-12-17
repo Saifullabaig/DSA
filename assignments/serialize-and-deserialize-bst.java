@@ -7,6 +7,15 @@
  *     TreeNode(int x) { val = x; }
  * }
  */
+/**
+ * Problem: Serialize and Deserialize BST
+ *          (https://leetcode.com/problems/serialize-and-deserialize-bst/)
+ * Approach: Preorder serialisation with "#" for null children, separated by spaces. Deserialisation
+ *           reads the tokens in the same preorder using a shared index: "#" yields null, otherwise
+ *           create the node and build its left then right subtree. (This works for any binary tree;
+ *           it does not exploit the BST property for a more compact encoding.)
+ * Time: O(n)  Space: O(n)
+ */
 public class Codec {
 
     // Encodes a tree to a single string.

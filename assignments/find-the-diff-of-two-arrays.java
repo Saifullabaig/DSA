@@ -1,3 +1,10 @@
+/**
+ * Problem: Find the Difference of Two Arrays
+ *          (https://leetcode.com/problems/find-the-difference-of-two-arrays/)
+ * Approach: Put each array into a HashSet (removing duplicates), then collect the values of set1
+ *           missing from set2 and vice versa.
+ * Time: O(n + m)  Space: O(n + m)
+ */
 class Solution {
     public List<List<Integer>> findDifference(int[] nums1, int[] nums2) {
         Set<Integer> set1 = new HashSet<>();

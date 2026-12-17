@@ -1,3 +1,10 @@
+/**
+ * Problem: Design Circular Queue (https://leetcode.com/problems/design-circular-queue/)
+ * Approach: Ring buffer with front f and rear r indices, both -1 when empty. enQueue advances r
+ *           modulo n; deQueue advances f, or resets both to -1 when removing the last element. The
+ *           queue is full when the next slot after r is f.
+ * Time: O(1) per operation  Space: O(k)
+ */
 class MyCircularQueue {
     int[] a;
     int f,r,n;

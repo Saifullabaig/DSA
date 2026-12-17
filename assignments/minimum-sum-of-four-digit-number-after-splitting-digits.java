@@ -1,3 +1,10 @@
+/**
+ * Problem: Minimum Sum of Four Digit Number After Splitting Digits
+ *          (https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/)
+ * Approach: Extract and sort the four digits. The two smallest go into the tens places and the two
+ *           largest into the units places: (d0*10 + d2) + (d1*10 + d3).
+ * Time: O(1)  Space: O(1)
+ */
 class Solution {
     public int minimumSum(int num) {
         int[] digits = new int[4];

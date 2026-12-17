@@ -1,3 +1,9 @@
+/**
+ * Problem: My Calendar I (https://leetcode.com/problems/my-calendar-i/)
+ * Approach: Keep a list of booked [start, end) intervals and check a new booking against each one.
+ *           Two half-open intervals overlap exactly when each starts before the other ends.
+ * Time: O(n) per booking, O(n^2) overall  Space: O(n)
+ */
 class MyCalendar {
     List<int[]> booking;
     public MyCalendar() {

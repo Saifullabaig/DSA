@@ -1,3 +1,10 @@
+/**
+ * Problem: Gas Station (https://leetcode.com/problems/gas-station/)
+ * Approach: Greedy. If total gas < total cost no start works. Otherwise scan with a running tank;
+ *           whenever it goes negative, no station from the current start up to i can be the start,
+ *           so restart from i + 1. The last start is the answer.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int canCompleteCircuit(int[] gas, int[] cost) {
         int totalFuel = 0, totalCost = 0;

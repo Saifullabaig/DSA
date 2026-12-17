@@ -29,6 +29,13 @@ class GFG
 // } Driver Code Ends
 
 
+/**
+ * Problem: Steps by Knight (https://www.geeksforgeeks.org/problems/steps-by-knight5927/1)
+ * Approach: BFS from the knight's position over the 8 knight moves on a 1-indexed N x N board. The
+ *           board array doubles as visited marker and step counter, so the first time the target is
+ *           dequeued its value is the minimum number of moves.
+ * Time: O(N^2)  Space: O(N^2)
+ */
 class Solution
 {
     //Function to find out minimum steps Knight needs to reach target position.

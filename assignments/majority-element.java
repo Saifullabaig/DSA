@@ -1,3 +1,10 @@
+/**
+ * Problem: Majority Element (https://leetcode.com/problems/majority-element/)
+ * Approach: Boyer-Moore voting: keep a candidate and a counter, adding 1 for a match and
+ *           subtracting 1 otherwise, and pick a new candidate when the counter hits 0. The majority
+ *           element survives because it outnumbers all others combined; a second pass verifies it.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int majorityElement(int[] nums) {
         int element = nums[0];

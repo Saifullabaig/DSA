@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Validate Binary Search Tree (https://leetcode.com/problems/validate-binary-search-tree/)
+ * Approach: An inorder traversal of a valid BST is strictly increasing, so collect the inorder
+ *           values and check that each is smaller than the next.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public boolean isValidBST(TreeNode root) {
         List<Integer> inOrder = new ArrayList<>();

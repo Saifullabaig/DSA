@@ -1,3 +1,11 @@
+/**
+ * Problem: LRU Cache (https://leetcode.com/problems/lru-cache/)
+ * Approach: HashMap from key to node plus a doubly linked list with dummy head and tail, most
+ *           recently used next to head. get moves the node to the front; put removes any old node,
+ *           evicts tail.prev (least recently used) when at capacity, and inserts the new node at
+ *           the front. remove/insert also keep the map in sync.
+ * Time: O(1) per operation  Space: O(capacity)
+ */
 class LRUCache {
     Node head = new Node(0, 0);
     Node tail = new Node(0, 0);

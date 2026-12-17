@@ -1,3 +1,9 @@
+/**
+ * Problem: Robot Return to Origin (https://leetcode.com/problems/robot-return-to-origin/)
+ * Approach: Track the net horizontal (R/L) and vertical (U/D) displacement; the robot is back at
+ *           the origin when both are 0.
+ * Time: O(n)  Space: O(n) for the char array
+ */
 class Solution {
     public boolean judgeCircle(String moves) {
         char[] positions = moves.toCharArray();

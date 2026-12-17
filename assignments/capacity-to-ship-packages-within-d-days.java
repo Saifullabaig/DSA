@@ -1,3 +1,12 @@
+/**
+ * Problem: Capacity To Ship Packages Within D Days
+ *          (https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/)
+ * Approach: Binary search on the answer. The capacity is between the heaviest package and the total
+ *           weight; for a candidate capacity a greedy pass counts the days needed (start a new day
+ *           when the next package would overflow). Find the smallest capacity that needs <= days
+ *           days.
+ * Time: O(n log(sum))  Space: O(1)
+ */
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
         int n = weights.length;

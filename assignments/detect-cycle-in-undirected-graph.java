@@ -32,6 +32,13 @@ class GFG {
 // } Driver Code Ends
 
 
+/**
+ * Problem: Detect Cycle in an Undirected Graph
+ *          (https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1)
+ * Approach: DFS from every unvisited vertex, passing the parent along and never walking back along
+ *           the parent edge. Arriving at an already visited vertex any other way means a cycle.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Solution {
     // Function to detect cycle in an undirected graph.
     public boolean isCycle(int V, ArrayList<ArrayList<Integer>> adj) {

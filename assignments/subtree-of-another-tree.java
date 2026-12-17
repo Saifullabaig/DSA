@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Subtree of Another Tree (https://leetcode.com/problems/subtree-of-another-tree/)
+ * Approach: For every node of root, check with a same-tree comparison (dfs) whether the subtree
+ *           starting there is identical to subRoot.
+ * Time: O(m * n)  Space: O(h) recursion
+ */
 class Solution {
     public boolean isSubtree(TreeNode root, TreeNode subRoot) {
         if(root == null) return false;

@@ -1,3 +1,12 @@
+/**
+ * Problem: Word Break II (https://leetcode.com/problems/word-break-ii/)
+ * Approach: Top-down recursion memoised by start position: for each dictionary word that matches s
+ *           starting at pos, combine it with every sentence for the rest of the string (or use it
+ *           alone if it reaches the end). memo[pos] stores all sentences for the suffix starting at
+ *           pos.
+ * Time: exponential in the worst case (output size); about O(n^2) substring checks per position
+ *       otherwise  Space: O(total size of stored sentences)
+ */
 class Solution {
     public List<String> wordBreak(String s, List<String> wordDict) {
         Map<Integer, List<String>> memo = new HashMap<>();

@@ -1,3 +1,10 @@
+/**
+ * Problem: Keep Multiplying Found Values by Two
+ *          (https://leetcode.com/problems/keep-multiplying-found-values-by-two/)
+ * Approach: Put nums in a HashSet and keep doubling original while it is in the set. The loop runs
+ *           at most n times because each doubling must match a distinct element.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int findFinalValue(int[] nums, int original) {
         HashSet<Integer> set = new HashSet<>();

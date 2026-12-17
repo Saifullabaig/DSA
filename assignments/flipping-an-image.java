@@ -1,3 +1,9 @@
+/**
+ * Problem: Flipping an Image (https://leetcode.com/problems/flipping-an-image/)
+ * Approach: In place, for each row: reverse it with two pointers, then invert every bit. The
+ *           commented-out method is an earlier version that wrote into a new matrix.
+ * Time: O(n^2)  Space: O(1)
+ */
 class Solution {
     // public int[][] flipAndInvertImage(int[][] image) {
     //     int [][] result = new int[image.length][image.length];

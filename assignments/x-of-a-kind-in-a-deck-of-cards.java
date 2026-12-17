@@ -1,3 +1,10 @@
+/**
+ * Problem: X of a Kind in a Deck of Cards
+ *          (https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/)
+ * Approach: The deck can be split into groups of size X exactly when X divides every value's count,
+ *           so take the GCD of all counts and check that it is at least 2.
+ * Time: O(n + u log n) for u distinct values  Space: O(u)
+ */
 class Solution {
     public boolean hasGroupsSizeX(int[] deck) {
         

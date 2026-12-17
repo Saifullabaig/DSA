@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Lowest Common Ancestor of Deepest Leaves
+ *          (https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/)
+ * Approach: Compare the heights of the left and right subtrees: if equal, the deepest leaves are on
+ *           both sides and the current node is their LCA; otherwise recurse into the deeper side.
+ *           Heights are recomputed at each level.
+ * Time: O(n log n) for balanced trees, O(n^2) worst case  Space: O(h) recursion
+ */
 class Solution {
     public TreeNode lcaDeepestLeaves(TreeNode root) {
         if(root==null) return null;

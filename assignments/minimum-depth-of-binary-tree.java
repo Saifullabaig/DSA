@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Minimum Depth of Binary Tree
+ *          (https://leetcode.com/problems/minimum-depth-of-binary-tree/)
+ * Approach: Recursive DFS. Normally depth = 1 + min(left, right), but if one child is missing its
+ *           depth is 0 and is not a leaf path, so in that case use the other child (l + r + 1).
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public int minDepth(TreeNode root) {
         return minimum(root);

@@ -1,3 +1,10 @@
+/**
+ * Problem: Beautiful Arrangement (https://leetcode.com/problems/beautiful-arrangement/)
+ * Approach: Backtracking position by position: at position pos try every unused value i with pos %
+ *           i == 0 or i % pos == 0, mark it used, recurse, then unmark. Each complete placement
+ *           counts one arrangement; the divisibility check prunes most branches.
+ * Time: O(k) where k is the number of valid partial permutations (bounded by n!)  Space: O(n)
+ */
 class Solution {
     int res = 0;
     public int countArrangement(int n) {

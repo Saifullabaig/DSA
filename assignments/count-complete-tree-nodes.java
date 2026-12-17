@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Count Complete Tree Nodes (https://leetcode.com/problems/count-complete-tree-nodes/)
+ * Approach: Plain recursive count: nodes(root) = nodes(left) + nodes(right) + 1. This does not use
+ *           the "complete" property; comparing leftmost and rightmost heights would give O(log^2
+ *           n).
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public int countNodes(TreeNode root) {
         return count(root);

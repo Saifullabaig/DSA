@@ -1,3 +1,9 @@
+/**
+ * Problem: Sqrt(x) (https://leetcode.com/problems/sqrtx/)
+ * Approach: Binary search for the largest mid with mid * mid <= x, using long to avoid overflow of
+ *           the square.
+ * Time: O(log x)  Space: O(1)
+ */
 class Solution {
     public int mySqrt(int x) {
         long left = 0;

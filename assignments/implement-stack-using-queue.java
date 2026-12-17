@@ -1,3 +1,10 @@
+/**
+ * Problem: Implement Stack using Queues
+ *          (https://leetcode.com/problems/implement-stack-using-queues/)
+ * Approach: Single queue: after adding x, rotate the size - 1 older elements behind it so x is at
+ *           the front. pop and top then just use the front of the queue.
+ * Time: O(n) push, O(1) pop/top  Space: O(n)
+ */
 class MyStack {
     Queue q;
     public MyStack() {

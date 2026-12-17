@@ -1,3 +1,11 @@
+/**
+ * Problem: Generate Parentheses (https://leetcode.com/problems/generate-parentheses/)
+ * Approach: Backtracking with a StringBuilder: add '(' while fewer than n are open, and add ')'
+ *           only while closeCount < openCount, so every built string stays valid. A string is
+ *           complete when both counts reach n.
+ * Time: O(4^n / sqrt(n)) (the Catalan number of results, each of length 2n)  Space: O(n) recursion
+ *       besides the output
+ */
 class Solution {
     public List<String> generateParenthesis(int n) {
         List<String> res = new ArrayList<>();

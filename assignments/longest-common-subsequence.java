@@ -1,3 +1,10 @@
+/**
+ * Problem: Longest Common Subsequence (https://leetcode.com/problems/longest-common-subsequence/)
+ * Approach: Top-down DP. dp[n1][n2] is the LCS of the first n1 and n2 characters. If the last
+ *           characters match, it is 1 + dp[n1-1][n2-1]; otherwise the best of dropping a character
+ *           from either string. -1 marks uncomputed states.
+ * Time: O(n1 * n2)  Space: O(n1 * n2) plus O(n1 + n2) recursion
+ */
 class Solution {
     public int longestCommonSubsequence(String text1, String text2) {
         int n1 = text1.length();

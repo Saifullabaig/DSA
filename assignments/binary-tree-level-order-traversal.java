@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Binary Tree Level Order Traversal
+ *          (https://leetcode.com/problems/binary-tree-level-order-traversal/)
+ * Approach: BFS with a queue, processing exactly q.size() nodes per iteration so each pass collects
+ *           one level left to right.
+ * Time: O(n)  Space: O(w) for the widest level (plus the output)
+ */
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();

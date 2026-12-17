@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Construct Binary Search Tree from Preorder Traversal
+ *          (https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/)
+ * Approach: Insert the preorder values one by one into a BST with ordinary recursive insertion;
+ *           inserting in preorder reproduces the original tree.
+ * Time: O(n * h), O(n^2) worst case for skewed input  Space: O(h) recursion
+ */
 class Solution {
     public TreeNode bstFromPreorder(int[] preorder) {
         TreeNode root = null;

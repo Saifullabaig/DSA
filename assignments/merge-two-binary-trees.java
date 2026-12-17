@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Merge Two Binary Trees (https://leetcode.com/problems/merge-two-binary-trees/)
+ * Approach: Recursive merge into root1: if one node is null use the other subtree as is; otherwise
+ *           add root2's value to root1 and merge the children.
+ * Time: O(min(n1, n2))  Space: O(h) recursion
+ */
 class Solution {
     public TreeNode mergeTrees(TreeNode root1, TreeNode root2) {
         if(root1 == null) return root2;

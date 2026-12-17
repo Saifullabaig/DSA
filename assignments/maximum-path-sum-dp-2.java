@@ -1,3 +1,10 @@
+/**
+ * Problem: Minimum Path Sum (https://leetcode.com/problems/minimum-path-sum/)
+ * Approach: Tabulation where dp[i][j] is the cheapest path sum from (0, 0) to (i, j) moving only
+ *           right or down: grid[i][j] + min(dp[i-1][j], dp[i][j-1]). Moves from outside the grid
+ *           get a 1e9 penalty so they are never chosen.
+ * Time: O(n * m)  Space: O(n * m)
+ */
 class Solution {
     public int minPathSum(int[][] grid) {
         int n = grid.length;

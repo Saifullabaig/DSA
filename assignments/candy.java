@@ -1,3 +1,11 @@
+/**
+ * Problem: Candy (https://leetcode.com/problems/candy/)
+ * Approach: Two greedy passes. Left to right, a child rated higher than the left neighbour gets one
+ *           more candy than that neighbour; right to left, a child rated higher than the right
+ *           neighbour gets at least one more than it (max keeps the left-pass constraint). Sum the
+ *           result.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int candy(int[] ratings) {
         int n = ratings.length;

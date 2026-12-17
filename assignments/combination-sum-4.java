@@ -1,3 +1,10 @@
+/**
+ * Problem: Combination Sum IV (https://leetcode.com/problems/combination-sum-iv/)
+ * Approach: Top-down DP with memoisation. dp[t] is the number of ordered sequences summing to t; it
+ *           is the sum of dp[t - x] over every num x <= t (choosing the last number), with dp[0] =
+ *           1 and -1 meaning not computed yet.
+ * Time: O(target * n)  Space: O(target)
+ */
 class Solution {
     public int combinationSum4(int[] nums, int target) {
         int[] dp = new int[target+1];

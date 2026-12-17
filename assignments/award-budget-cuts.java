@@ -1,6 +1,14 @@
 import java.io.*;
 import java.util.*;
 
+/**
+ * Problem: Award Budget Cuts (Pramp interview problem; no LeetCode equivalent)
+ * Approach: Sort the grants and walk them in increasing order with a running prefix sum. At index
+ *           i, the budget left would be split evenly among the numsLeft remaining grants; if the
+ *           current grant times numsLeft exceeds what is left, the cap is available / numsLeft. If
+ *           no grant needs capping, the cap is the largest grant.
+ * Time: O(n log n)  Space: O(1) extra (sorting aside)
+ */
 class Solution {
   
   static double findGrantsCap(double[] grantsArray, double newBudget) {

@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Balance a Binary Search Tree
+ *          (https://leetcode.com/problems/balance-a-binary-search-tree/)
+ * Approach: An inorder traversal gives the values in sorted order; then rebuild by recursively
+ *           making the middle element the root of each range, which yields a height-balanced BST.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     List<Integer> list = new ArrayList<>();
     private void inorder(TreeNode root){

@@ -1,3 +1,10 @@
+/**
+ * Problem: Implement Queue using Stacks
+ *          (https://leetcode.com/problems/implement-queue-using-stacks/)
+ * Approach: Two stacks: push goes onto input; pop/peek read from output and, only when output is
+ *           empty, move everything from input to output, which reverses it into FIFO order.
+ * Time: O(1) amortised per operation  Space: O(n)
+ */
 class MyQueue {
     Stack<Integer> input;
     Stack<Integer> output;

@@ -35,6 +35,12 @@ class GFG
 
 //User function Template for Java
 
+/**
+ * Problem: Count the paths (https://www.geeksforgeeks.org/problems/count-the-paths4332/1)
+ * Approach: DFS from s counting the paths that reach d in a directed graph. vis marks nodes on the
+ *           current path and is cleared on backtrack, so every distinct simple path is counted.
+ * Time: O(number of paths * V) in the worst case (exponential)  Space: O(V + E)
+ */
 class Solution
 {
     public int possible_paths(int[][] edges, int n, int s, int d)

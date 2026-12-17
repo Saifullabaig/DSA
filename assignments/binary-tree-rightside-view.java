@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Binary Tree Right Side View (https://leetcode.com/problems/binary-tree-right-side-view/)
+ * Approach: DFS that visits the right child before the left one while tracking depth. The first
+ *           node reached at each depth is the rightmost one, recorded when res.size() == level.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public List<Integer> rightSideView(TreeNode root) {
         List<Integer> res = new ArrayList<>();

@@ -1,3 +1,9 @@
+/**
+ * Problem: Trapping Rain Water (https://leetcode.com/problems/trapping-rain-water/)
+ * Approach: Prefix/suffix maxima: leftMax[i] and rightMax[i] are the tallest bars at or left/right
+ *           of i. Water above bar i is min(leftMax[i], rightMax[i]) - height[i]; sum it.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int trap(int[] height) {
         int n = height.length;

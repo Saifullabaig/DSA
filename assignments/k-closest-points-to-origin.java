@@ -1,3 +1,10 @@
+/**
+ * Problem: K Closest Points to Origin (https://leetcode.com/problems/k-closest-points-to-origin/)
+ * Approach: Compute each point's squared distance (no square root needed for comparisons), keep it
+ *           in a map keyed by the point array, and push all points into a min-heap ordered by that
+ *           distance. Poll k times.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
     public int[][] kClosest(int[][] points, int k) {
         Map<Integer[], Integer> map = new HashMap<>();

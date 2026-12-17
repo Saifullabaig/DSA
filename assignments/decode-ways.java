@@ -1,3 +1,10 @@
+/**
+ * Problem: Decode Ways (https://leetcode.com/problems/decode-ways/)
+ * Approach: DP where dp[i] is the number of ways to decode the first i characters. The last digit
+ *           alone adds dp[i - 1] if it is 1-9, and the last two digits add dp[i - 2] if they form
+ *           10-26.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int numDecodings(String s) {
         int[] dp = new int[s.length()+1];

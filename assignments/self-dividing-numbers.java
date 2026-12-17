@@ -1,3 +1,9 @@
+/**
+ * Problem: Self Dividing Numbers (https://leetcode.com/problems/self-dividing-numbers/)
+ * Approach: For each number in the range, check its digits one by one; it fails on a 0 digit or a
+ *           digit that does not divide it.
+ * Time: O((right - left) * digits)  Space: O(1) besides the output
+ */
 class Solution {
     public List<Integer> selfDividingNumbers(int left, int right) {
         List<Integer> result = new ArrayList<Integer>();

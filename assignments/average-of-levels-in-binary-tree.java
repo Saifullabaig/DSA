@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Average of Levels in Binary Tree
+ *          (https://leetcode.com/problems/average-of-levels-in-binary-tree/)
+ * Approach: Level-order BFS: process the queue one level at a time (its size at the start of the
+ *           level), sum the values in a double and divide by the level size.
+ * Time: O(n)  Space: O(w) for the widest level
+ */
 class Solution {
     public List<Double> averageOfLevels(TreeNode root) {
         List<Double> res = new ArrayList<>();

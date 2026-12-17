@@ -9,6 +9,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Intersection of Two Linked Lists
+ *          (https://leetcode.com/problems/intersection-of-two-linked-lists/)
+ * Approach: Measure both lengths, advance the longer list by the difference, then move both
+ *           pointers together; the first node they share (by reference) is the intersection, or
+ *           null if they reach the end.
+ * Time: O(m + n)  Space: O(1)
+ */
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
         int l1 = 0, l2 = 0, diff = 0;

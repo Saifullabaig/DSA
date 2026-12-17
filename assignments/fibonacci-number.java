@@ -1,3 +1,8 @@
+/**
+ * Problem: Fibonacci Number (https://leetcode.com/problems/fibonacci-number/)
+ * Approach: Bottom-up DP table with dp[i] = dp[i - 1] + dp[i - 2], after handling n = 0 and n = 1.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int fib(int n) {
         int[] dp = new int[n+1];

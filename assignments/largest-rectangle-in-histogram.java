@@ -1,3 +1,12 @@
+/**
+ * Problem: Largest Rectangle in Histogram
+ *          (https://leetcode.com/problems/largest-rectangle-in-histogram/)
+ * Approach: For each bar, find how far a rectangle of its height can extend: monotonic stacks give
+ *           the nearest smaller bar on the left (leftSmall = its index + 1) and on the right
+ *           (rightSmall = its index - 1). The area for bar i is (rightSmall - leftSmall + 1) *
+ *           heights[i]; take the maximum.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int largestRectangleArea(int[] heights) {
         int n = heights.length;

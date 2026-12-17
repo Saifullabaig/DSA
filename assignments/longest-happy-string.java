@@ -1,3 +1,10 @@
+/**
+ * Problem: Longest Happy String (https://leetcode.com/problems/longest-happy-string/)
+ * Approach: Greedy with a max-heap of (letter, remaining count). Append up to two of the most
+ *           frequent letter; if it was just used, append one of the second most frequent letter
+ *           instead to break the run. Stop when the only letter left would create three in a row.
+ * Time: O(a + b + c) (heap of at most 3 entries)  Space: O(1) besides the output
+ */
 class Solution {
     public String longestDiverseString(int a, int b, int c) {
         StringBuilder sb = new StringBuilder();

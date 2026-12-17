@@ -23,6 +23,13 @@ class GFG{
 
 // User function Template for Java
 
+/**
+ * Problem: Game with String (https://www.geeksforgeeks.org/problems/game-with-string4100/1)
+ * Approach: The value is the sum of squared character counts, so each removal should lower the
+ *           largest count. Put all counts in a max-heap and decrement the top k times, then sum the
+ *           squares of what is left.
+ * Time: O(n + k log 26)  Space: O(26)
+ */
 class Solution{
     static int minValue(String s, int k){
         // code here

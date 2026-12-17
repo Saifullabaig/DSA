@@ -32,6 +32,12 @@ class GFG
 
 
 //User function Template for Java//User function Template for Java
+/**
+ * Problem: Subset Sums (https://www.geeksforgeeks.org/problems/subset-sums2234/1)
+ * Approach: Pick / not-pick recursion over the elements, carrying the running sum; every leaf (ind
+ *           == N) records one subset's sum. The sums are sorted at the end.
+ * Time: O(2^N log 2^N) = O(2^N * N)  Space: O(2^N) for the output
+ */
 class Solution{
     ArrayList<Integer> subsetSums(ArrayList<Integer> arr, int N){
         // code here

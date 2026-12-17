@@ -1,3 +1,12 @@
+/**
+ * Problem: Maximize the Confusion of an Exam
+ *          (https://leetcode.com/problems/maximize-the-confusion-of-an-exam/)
+ * Approach: Run a sliding window twice: once allowing up to k 'T's to be flipped (longest run of
+ *           'F'), once allowing up to k 'F's. The window slides instead of shrinking when it has
+ *           more than k letters to flip, so its size is the best length; return the larger of the
+ *           two.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int maxConsecutiveAnswers(String answerKey, int k) {
         int p = solve(answerKey, k, 'T');

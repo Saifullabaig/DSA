@@ -1,3 +1,11 @@
+/**
+ * Problem: Number of Flowers in Full Bloom
+ *          (https://leetcode.com/problems/number-of-flowers-in-full-bloom/)
+ * Approach: Sort start times and end times separately. For a person arriving at t, the number of
+ *           flowers blooming is (flowers started at or before t) - (flowers ended strictly before
+ *           t), found with an upper-bound and a lower-bound binary search.
+ * Time: O((n + p) log n)  Space: O(n)
+ */
 class Solution {
     public int[] fullBloomFlowers(int[][] flowers, int[] people) {
         int n = flowers.length;

@@ -1,3 +1,11 @@
+/**
+ * Problem: N-Queens II (https://leetcode.com/problems/n-queens-ii/)
+ * Approach: Same backtracking as N-Queens: place one queen per column, trying each row, and check
+ *           only the directions that can already hold queens (left along the row and the two left
+ *           diagonals). Every complete board is built and stored, and the count of boards is
+ *           returned (a counter would avoid building the boards).
+ * Time: O(n! * n)  Space: O(n^2) for the board plus the stored boards
+ */
 class Solution {
     public int totalNQueens(int n) {
         char[][] board = new char[n][n];

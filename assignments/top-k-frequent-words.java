@@ -1,3 +1,9 @@
+/**
+ * Problem: Top K Frequent Words (https://leetcode.com/problems/top-k-frequent-words/)
+ * Approach: Count word frequencies, then use a heap ordered by frequency descending and, for ties,
+ *           alphabetically, and poll the top k words.
+ * Time: O(n + u log u) for u distinct words  Space: O(u)
+ */
 class Solution {
     class Pair{
         String word;

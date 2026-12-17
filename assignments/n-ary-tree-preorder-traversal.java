@@ -17,6 +17,12 @@ class Node {
 };
 */
 
+/**
+ * Problem: N-ary Tree Preorder Traversal
+ *          (https://leetcode.com/problems/n-ary-tree-preorder-traversal/)
+ * Approach: Recursive DFS: add the node's value, then visit its children from left to right.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public List<Integer> preorder(Node root) {
         List<Integer> res = new ArrayList<>();

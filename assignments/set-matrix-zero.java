@@ -1,3 +1,10 @@
+/**
+ * Problem: Set Matrix Zeroes (https://leetcode.com/problems/set-matrix-zeroes/)
+ * Approach: First pass marks every row and column that contains a 0 in two marker arrays; second
+ *           pass zeroes any cell whose row or column is marked. (The first row/column could hold
+ *           the markers for O(1) space.)
+ * Time: O(m * n)  Space: O(m + n)
+ */
 class Solution {
     public void setZeroes(int[][] matrix) {
         int row = matrix.length;

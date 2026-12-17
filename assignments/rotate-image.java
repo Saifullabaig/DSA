@@ -1,3 +1,9 @@
+/**
+ * Problem: Rotate Image (https://leetcode.com/problems/rotate-image/)
+ * Approach: Rotating 90 degrees clockwise equals transposing the matrix (swap above the diagonal
+ *           with below) and then reversing each row, both in place.
+ * Time: O(n^2)  Space: O(1)
+ */
 class Solution {
     public void rotate(int[][] matrix) {
         int row = matrix.length;

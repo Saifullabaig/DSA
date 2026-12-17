@@ -1,3 +1,10 @@
+/**
+ * Problem: Unique Paths (https://leetcode.com/problems/unique-paths/)
+ * Approach: Memoised recursion from (0, 0): the number of paths from a cell is the sum of paths
+ *           from the cell below and the cell to the right, with 1 at the target and 0 outside the
+ *           grid.
+ * Time: O(m * n)  Space: O(m * n) plus O(m + n) recursion
+ */
 class Solution {
     public int uniquePaths(int m, int n) {
         int[][] dp = new int[m][n];

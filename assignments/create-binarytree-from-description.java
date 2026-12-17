@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Create Binary Tree From Descriptions
+ *          (https://leetcode.com/problems/create-binary-tree-from-descriptions/)
+ * Approach: Keep a value -> TreeNode map so each value has one node, and link each child to its
+ *           parent as left or right. The root is the only parent value that never appears as a
+ *           child.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public TreeNode createBinaryTree(int[][] descriptions) {
         HashMap<Integer, TreeNode> map = new HashMap<>();

@@ -1,3 +1,11 @@
+/**
+ * Problem: Reveal Cards In Increasing Order
+ *          (https://leetcode.com/problems/reveal-cards-in-increasing-order/)
+ * Approach: Simulate the reveal process on positions instead of cards: a queue of indices 0..n-1
+ *           replays "reveal the top, move the next to the bottom". Assigning the sorted cards to
+ *           indices in reveal order makes them come out in increasing order.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
     public int[] deckRevealedIncreasing(int[] deck) {
         Arrays.sort(deck);

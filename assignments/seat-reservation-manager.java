@@ -1,3 +1,9 @@
+/**
+ * Problem: Seat Reservation Manager (https://leetcode.com/problems/seat-reservation-manager/)
+ * Approach: Keep all unreserved seat numbers in a min-heap: reserve polls the smallest one and
+ *           unreserve pushes the seat back.
+ * Time: O(n log n) to build (O(n) with heapify), O(log n) per operation  Space: O(n)
+ */
 class SeatManager {
     private PriorityQueue<Integer> seatRegis = null;
     public SeatManager(int n) {

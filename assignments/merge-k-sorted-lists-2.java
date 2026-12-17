@@ -8,6 +8,13 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+/**
+ * Problem: Merge K Sorted Lists (https://leetcode.com/problems/merge-k-sorted-lists/)
+ * Approach: Min-heap of the current head of each list. Poll the smallest node, append it to the
+ *           result and push its next node, until the heap is empty. Nodes are relinked rather than
+ *           copied.
+ * Time: O(N log k) for N total nodes  Space: O(k)
+ */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
         if(lists == null || lists.length == 0){

@@ -1,3 +1,9 @@
+/**
+ * Problem: Number of Recent Calls (https://leetcode.com/problems/number-of-recent-calls/)
+ * Approach: Pings arrive in increasing time order, so keep them in a queue and drop pings older
+ *           than t - 3000 from the front. The queue size is the number of calls in the window.
+ * Time: O(1) amortised per ping  Space: O(calls within 3000 ms)
+ */
 class RecentCounter {
     private Queue<Integer> requests;
     public RecentCounter() {

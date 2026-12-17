@@ -46,6 +46,15 @@ class gfg
 // } Driver Code Ends
 
 
+/**
+ * Problem: 0 - 1 Knapsack Problem
+ *          (https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1)
+ * Approach: Tabulation where dp[ind][w] is the best value using items 0..ind with capacity w. Base
+ *           row: item 0 fits for every w >= wt[0]. Transition: dp[ind][w] = max(skip =
+ *           dp[ind-1][w], take = val[ind] + dp[ind-1][w - wt[ind]]). func is the original plain
+ *           recursion with the same recurrence (exponential, unused).
+ * Time: O(n * W)  Space: O(n * W)
+ */
 class Solution 
 { 
     //Function to return max value that can be put in knapsack of capacity W.
@@ -61,6 +70,7 @@ class Solution
                 int not_take= 0 + dp[ind-1][w];
                 int take = Integer.MIN_VALUE;
                 if(wt[ind]<=w){
+                    // Previous row: each item can be taken at most once
                     take = val[ind] + dp[ind-1][w-wt[ind]];
                 }
                 dp[ind][w] = Math.max(take, not_take);

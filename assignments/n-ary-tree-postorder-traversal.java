@@ -17,6 +17,12 @@ class Node {
 };
 */
 
+/**
+ * Problem: N-ary Tree Postorder Traversal
+ *          (https://leetcode.com/problems/n-ary-tree-postorder-traversal/)
+ * Approach: Recursive DFS: visit all children first, then add the node's value.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public List<Integer> postorder(Node root) {
         List<Integer> res = new ArrayList<>();

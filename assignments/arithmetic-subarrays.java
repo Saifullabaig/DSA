@@ -1,3 +1,10 @@
+/**
+ * Problem: Arithmetic Subarrays (https://leetcode.com/problems/arithmetic-subarrays/)
+ * Approach: For each query copy nums[l..r], sort it and check that every adjacent difference equals
+ *           the previous one (diff1 is the current difference, diff2 the previous; -1 marks "not
+ *           set yet").
+ * Time: O(m * k log k) for m queries of length up to k  Space: O(k)
+ */
 class Solution {
     public List<Boolean> checkArithmeticSubarrays(int[] nums, int[] l, int[] r) {
         List<Boolean> ans = new ArrayList<>();

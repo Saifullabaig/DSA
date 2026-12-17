@@ -1,3 +1,9 @@
+/**
+ * Problem: Roman to Integer (https://leetcode.com/problems/roman-to-integer/)
+ * Approach: Scan from right to left: a symbol smaller than the one to its right is subtracted (as
+ *           in IV or CM), otherwise added.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int romanToInt(String s) {
         Map<Character, Integer> map = new HashMap<>();

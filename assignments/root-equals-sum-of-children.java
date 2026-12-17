@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Root Equals Sum of Children (https://leetcode.com/problems/root-equals-sum-of-children/)
+ * Approach: The tree always has exactly a root and two children, so compare root.val with left.val
+ *           + right.val directly.
+ * Time: O(1)  Space: O(1)
+ */
 class Solution {
     public boolean checkTree(TreeNode root) {
         return root.val == root.left.val + root.right.val;

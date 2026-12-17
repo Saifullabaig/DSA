@@ -1,3 +1,10 @@
+/**
+ * Problem: Maximum Nesting Depth of the Parentheses
+ *          (https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)
+ * Approach: A counter replaces a stack: increment on '(' and decrement on ')'. The highest value it
+ *           reaches is the depth.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int maxDepth(String s) {
         int count = 0;

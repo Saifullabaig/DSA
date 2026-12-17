@@ -1,3 +1,10 @@
+/**
+ * Problem: Palindrome Partitioning (https://leetcode.com/problems/palindrome-partitioning/)
+ * Approach: Backtracking over cut positions: from start, try every end where s[start..end] is a
+ *           palindrome, add that piece, recurse from end + 1 and remove it. Reaching the end of the
+ *           string records one partition.
+ * Time: O(2^n * n)  Space: O(n) recursion besides the output
+ */
 class Solution {
     public List<List<String>> partition(String s) {
         List<List<String>> res= new ArrayList<>();

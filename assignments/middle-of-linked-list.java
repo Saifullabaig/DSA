@@ -8,6 +8,13 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+/**
+ * Problem: Middle of the Linked List (https://leetcode.com/problems/middle-of-the-linked-list/)
+ * Approach: Slow/fast pointers: fast moves two steps per slow step. When fast is at the last node
+ *           (odd length) slow is the middle; when fast is at the second-to-last node (even length)
+ *           slow.next is the second middle, which the problem asks for.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public ListNode middleNode(ListNode head) {
         ListNode slow = head;

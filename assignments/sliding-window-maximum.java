@@ -1,3 +1,10 @@
+/**
+ * Problem: Sliding Window Maximum (https://leetcode.com/problems/sliding-window-maximum/)
+ * Approach: Monotonic deque of indices whose values are decreasing. For each i, drop indices that
+ *           left the window from the front and indices with smaller values from the back (they can
+ *           never be a maximum again), then push i. The front is the maximum of the current window.
+ * Time: O(n)  Space: O(k)
+ */
 class Solution {
     public int[] maxSlidingWindow(int[] nums, int k) {
         int n = nums.length;

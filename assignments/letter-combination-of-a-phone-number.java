@@ -1,3 +1,11 @@
+/**
+ * Problem: Letter Combinations of a Phone Number
+ *          (https://leetcode.com/problems/letter-combinations-of-a-phone-number/)
+ * Approach: Backtracking over the digits: for the current digit, try each mapped letter, append it,
+ *           recurse to the next digit and remove it afterwards. A full-length string is one
+ *           combination.
+ * Time: O(4^n * n)  Space: O(n) recursion besides the output
+ */
 class Solution {
     String[] mapping = new String[]{"","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"};
     public List<String> letterCombinations(String digits) {

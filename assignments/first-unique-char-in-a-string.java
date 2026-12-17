@@ -1,3 +1,10 @@
+/**
+ * Problem: First Unique Character in a String
+ *          (https://leetcode.com/problems/first-unique-character-in-a-string/)
+ * Approach: Two passes: count every character's frequency, then return the first index whose
+ *           character has frequency 1.
+ * Time: O(n)  Space: O(alphabet)
+ */
 class Solution {
     public int firstUniqChar(String s) {
         Map<Character, Integer> freqMap = new HashMap<>();

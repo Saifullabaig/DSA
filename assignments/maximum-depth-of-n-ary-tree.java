@@ -17,6 +17,12 @@ class Node {
 };
 */
 
+/**
+ * Problem: Maximum Depth of N-ary Tree (https://leetcode.com/problems/maximum-depth-of-n-ary-tree/)
+ * Approach: Recursive DFS: a node's depth is 1 plus the largest depth among its children (0 for a
+ *           leaf's children).
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public int maxDepth(Node root) {
         if(root == null) return 0;

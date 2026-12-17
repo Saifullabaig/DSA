@@ -1,3 +1,11 @@
+/**
+ * Problem: Time Needed to Inform All Employees
+ *          (https://leetcode.com/problems/time-needed-to-inform-all-employees/)
+ * Approach: Build the manager -> subordinates tree and BFS from the head, carrying the time at
+ *           which each employee hears the news (parent time + parent's informTime). The answer is
+ *           the maximum time over all employees.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int numOfMinutes(int n, int headID, int[] manager, int[] informTime) {
         List<Integer>[] adj = new ArrayList[n];

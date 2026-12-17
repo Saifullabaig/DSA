@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Search in a Binary Search Tree
+ *          (https://leetcode.com/problems/search-in-a-binary-search-tree/)
+ * Approach: Iterative BST search: go right when the node's value is smaller than val, left when
+ *           larger, and stop on a match or null.
+ * Time: O(h)  Space: O(1)
+ */
 class Solution {
     public TreeNode searchBST(TreeNode root, int val) {
         while(root!=null){

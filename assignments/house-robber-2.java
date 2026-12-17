@@ -1,3 +1,11 @@
+/**
+ * Problem: House Robber II (https://leetcode.com/problems/house-robber-ii/)
+ * Approach: Houses form a circle, so the first and last cannot both be robbed. Solve the linear
+ *           House Robber twice, once without the first house and once without the last, and take
+ *           the maximum. The linear DP uses two rolling variables: best(i) = max(nums[i] + best(i -
+ *           2), best(i - 1)).
+ * Time: O(n)  Space: O(n) for the two copies
+ */
 class Solution {
     public int rob(int[] nums) {
         int n = nums.length;

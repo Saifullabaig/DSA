@@ -1,3 +1,9 @@
+/**
+ * Problem: Number of Islands (https://leetcode.com/problems/number-of-islands/)
+ * Approach: Scan the grid; each unvisited land cell starts a BFS over 4-directional neighbours that
+ *           marks the whole island visited. The number of BFS starts is the number of islands.
+ * Time: O(m * n)  Space: O(m * n)
+ */
 class Solution {
     public class Pair{
         int first;

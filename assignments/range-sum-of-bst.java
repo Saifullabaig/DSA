@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Range Sum of BST (https://leetcode.com/problems/range-sum-of-bst/)
+ * Approach: BFS over every node, adding values that fall inside [low, high]. It does not use the
+ *           BST property to prune subtrees, so all nodes are visited.
+ * Time: O(n)  Space: O(w)
+ */
 class Solution {
     public int rangeSumBST(TreeNode root, int low, int high) {
         int sum = 0;

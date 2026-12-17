@@ -8,6 +8,13 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+/**
+ * Problem: Palindrome Linked List (https://leetcode.com/problems/palindrome-linked-list/)
+ * Approach: Find the end of the first half with slow/fast pointers, reverse the second half in
+ *           place and compare it with the first half node by node. The second half is reversed back
+ *           afterwards so the input list is restored.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public boolean isPalindrome(ListNode head) {
         ListNode fast, slow;

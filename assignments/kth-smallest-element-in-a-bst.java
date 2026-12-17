@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Kth Smallest Element in a BST
+ *          (https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+ * Approach: Inorder traversal visits BST values in ascending order. A shared counter (int[] so
+ *           recursion can modify it) is decremented at each visited node and the node where it
+ *           reaches 0 is returned, stopping the search early.
+ * Time: O(h + k)  Space: O(h) recursion
+ */
 class Solution {
     public int kthSmallest(TreeNode root, int k) {
         TreeNode small = find(root, new int[]{k});

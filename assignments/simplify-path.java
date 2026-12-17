@@ -1,3 +1,9 @@
+/**
+ * Problem: Simplify Path (https://leetcode.com/problems/simplify-path/)
+ * Approach: Split on '/', push real directory names onto a stack, pop on ".." (if possible) and
+ *           ignore empty parts and ".". Join what is left with "/" (or return "/" if empty).
+ * Time: O(n) apart from insert(0, ...) when rebuilding, which can make it O(n^2)  Space: O(n)
+ */
 class Solution {
     public String simplifyPath(String path) {
         Stack<String> st = new Stack<>();

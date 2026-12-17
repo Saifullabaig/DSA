@@ -1,3 +1,10 @@
+/**
+ * Problem: Find Resultant Array After Removing Anagrams
+ *          (https://leetcode.com/problems/find-resultant-array-after-removing-anagrams/)
+ * Approach: Compare each word's sorted letters with those of the last kept word; keep the word only
+ *           if they differ (i.e. it is not an anagram of its kept predecessor).
+ * Time: O(n * k log k) for words of length up to k  Space: O(k) besides the output
+ */
 class Solution {
     public List<String> removeAnagrams(String[] words) {
         String prev = "";

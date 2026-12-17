@@ -1,3 +1,10 @@
+/**
+ * Problem: Zigzag Conversion (https://leetcode.com/problems/zigzag-conversion/)
+ * Approach: One StringBuilder per row. Walk the string down the rows 0..numRows-1, then back up
+ *           rows numRows-2..1, and repeat; finally concatenate the rows. Note: numRows == 1 is not
+ *           special-cased and the up loop simply does nothing, so it still works.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public String convert(String s, int numRows) {
         

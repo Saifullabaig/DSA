@@ -1,3 +1,10 @@
+/**
+ * Problem: Daily Temperatures (https://leetcode.com/problems/daily-temperatures/)
+ * Approach: Monotonic stack of indices scanned from right to left. Pop days that are not warmer
+ *           than today; the remaining top is the next warmer day, so the wait is its index minus i
+ *           (0 if none). Then push today.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int[] dailyTemperatures(int[] temperatures) {
         int n = temperatures.length;

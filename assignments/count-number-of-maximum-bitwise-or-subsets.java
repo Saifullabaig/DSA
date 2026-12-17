@@ -1,3 +1,11 @@
+/**
+ * Problem: Count Number of Maximum Bitwise-OR Subsets
+ *          (https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/)
+ * Approach: The maximum possible OR is the OR of all elements. Backtracking enumerates every
+ *           non-empty subset (each call extends the current subset with a later index) and counts
+ *           those whose OR equals that maximum.
+ * Time: O(2^n)  Space: O(n) recursion
+ */
 public class Solution {
     int count=0;
     public int countMaxOrSubsets(int[] nums) {

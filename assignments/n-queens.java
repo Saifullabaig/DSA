@@ -1,3 +1,11 @@
+/**
+ * Problem: N-Queens (https://leetcode.com/problems/n-queens/)
+ * Approach: Backtracking column by column: for each row in the current column, place a queen if no
+ *           queen is to its left on the same row or on the upper-left or lower-left diagonal
+ *           (columns to the right are still empty), recurse to the next column, then remove it. A
+ *           full placement is converted to strings.
+ * Time: O(n! * n)  Space: O(n^2)
+ */
 class Solution {
     public List<List<String>> solveNQueens(int n) {
         char[][] board = new char[n][n];
@@ -25,6 +33,7 @@ class Solution {
         }
     }
     
+    // Only columns < col have queens, so check the three leftward directions
     boolean validate(char[][] board, int row, int col){
         int dupRow = row;
         int dupCol = col;

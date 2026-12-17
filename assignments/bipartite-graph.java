@@ -35,6 +35,13 @@ class GFG
 // } Driver Code Ends
 
 
+/**
+ * Problem: Bipartite Graph (https://www.geeksforgeeks.org/problems/bipartite-graph/1)
+ * Approach: Two-colour each component with DFS, using colours 1 and 2 (0 = uncoloured). Uncoloured
+ *           neighbours get the other colour; an already coloured node with the wrong colour means
+ *           an odd cycle, so the graph is not bipartite.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Solution
 {
     public boolean isBipartite(int V, ArrayList<ArrayList<Integer>>adj)

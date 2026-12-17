@@ -23,6 +23,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Convert Sorted List to Binary Search Tree
+ *          (https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/)
+ * Approach: Recursively find the middle of the sublist [head, tail) with slow/fast pointers; it
+ *           becomes the root, the part before it the left subtree and the part after it the right
+ *           subtree.
+ * Time: O(n log n) (each level rescans its sublists)  Space: O(log n) recursion
+ */
 class Solution {
     public TreeNode sortedListToBST(ListNode head) {
         if(head == null) return null;

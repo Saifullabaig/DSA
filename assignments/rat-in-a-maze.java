@@ -1,5 +1,12 @@
 import java.util.* ;
 import java.io.*; 
+/**
+ * Problem: Rat in a Maze (Coding Ninjas)
+ * Approach: Backtracking from (0, 0) to (n-1, n-1) over open cells (value 1), trying moves in
+ *           lexicographic order D, L, R, U so the paths come out sorted. A visited matrix prevents
+ *           revisiting cells on the current path and is cleared on backtrack.
+ * Time: O(4^(n^2)) in the worst case  Space: O(n^2)
+ */
 public class Solution {
     public static ArrayList < String > findSum(int[][] arr, int n) {
         // Write your code here.

@@ -1,3 +1,9 @@
+/**
+ * Problem: Surrounded Regions (https://leetcode.com/problems/surrounded-regions/)
+ * Approach: Start DFS from every border cell and temporarily mark each reachable 'O' as '*' (it
+ *           cannot be captured). Then flip remaining 'O's to 'X' and restore the '*' cells to 'O'.
+ * Time: O(m * n)  Space: O(m * n) recursion in the worst case
+ */
 class Solution {
     public void solve(char[][] board) {
         int m = board.length;

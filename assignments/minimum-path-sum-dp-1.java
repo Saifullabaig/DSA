@@ -1,3 +1,10 @@
+/**
+ * Problem: Minimum Path Sum (https://leetcode.com/problems/minimum-path-sum/)
+ * Approach: Top-down memoised recursion from the bottom-right cell: f(i, j) = grid[i][j] +
+ *           min(f(i-1, j), f(i, j-1)), with f(0, 0) = grid[0][0] and 1e9 for cells outside the
+ *           grid. (maximum-path-sum-dp-2 is the tabulated version.)
+ * Time: O(n * m)  Space: O(n * m) plus O(n + m) recursion
+ */
 class Solution {
     public int minPathSum(int[][] grid) {
         int n = grid.length;

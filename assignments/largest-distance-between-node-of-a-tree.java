@@ -1,3 +1,13 @@
+/**
+ * Problem: Largest Distance between nodes of a Tree
+ *          (https://www.interviewbit.com/problems/largest-distance-between-nodes-of-a-tree/)
+ * Approach: The file holds two versions of Solution (only one can be submitted). Both find the
+ *           tree's diameter with the double-sweep trick: build an undirected graph from the parent
+ *           array, find the farthest node from any start, then the farthest distance from that node
+ *           is the diameter. Version 1 uses recursive DFS with static state; version 2 uses BFS
+ *           with a visited set and returns [node, distance] of the last node dequeued.
+ * Time: O(n)  Space: O(n)
+ */
 public class Solution {
     static int N = 40005;
     static int ans = 0;

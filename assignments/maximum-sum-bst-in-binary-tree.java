@@ -32,6 +32,15 @@
         this.sum = sum;
     }
  }
+/**
+ * Problem: Maximum Sum BST in Binary Tree
+ *          (https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/)
+ * Approach: Post-order traversal returning, for each subtree, whether it is a BST together with its
+ *           min, max and sum (helper class T). A node forms a BST if both children do and left.max
+ *           < val < right.min; then its sum is a candidate answer. A null child returns (min =
+ *           +inf, max = -inf) so it never breaks the check.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     private int ans = 0;
     public int maxSumBST(TreeNode root) {

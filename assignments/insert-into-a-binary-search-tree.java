@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Insert into a Binary Search Tree
+ *          (https://leetcode.com/problems/insert-into-a-binary-search-tree/)
+ * Approach: Iteratively walk down from the root, going right when val >= the node's value and left
+ *           otherwise, and attach a new node at the first empty spot.
+ * Time: O(h)  Space: O(1)
+ */
 class Solution {
     public TreeNode insertIntoBST(TreeNode root, int val) {
         if(root == null) return new TreeNode(val);

@@ -1,3 +1,9 @@
+/**
+ * Problem: Count and Say (https://leetcode.com/problems/count-and-say/)
+ * Approach: Start from "1" and build each next term by run-length encoding the current one: count
+ *           consecutive equal characters and append count then digit.
+ * Time: O(n * L) where L is the length of the longest term  Space: O(L)
+ */
 class Solution {
     public String countAndSay(int n) {
         String val = "1";

@@ -1,3 +1,12 @@
+/**
+ * Problem: Time complexity quiz (course exercise, not a judge problem)
+ * Approach: Not a solution: a set of loop snippets, each followed by the chosen answer. The
+ *           reasoning is: two separate loops add (O(N + M)); a nested loop whose inner part runs N
+ *           - i times is O(N^2); an outer linear loop around an inner doubling loop is O(n log n);
+ *           halving a counter is O(log N); multiplying the counter by k is O(log_k n); a triangular
+ *           nested loop runs n(n - 1)/2 times. The snippets are fragments and do not compile.
+ * Time: n/a  Space: n/a
+ */
 int a = 0, b = 0;
 for (i = 0; i < N; i++) {
     a = a + Math.random();

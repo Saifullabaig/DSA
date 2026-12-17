@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Smallest Subtree with all the Deepest Nodes
+ *          (https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/)
+ * Approach: If the left and right subtrees have equal height, the deepest nodes are on both sides
+ *           and this node is the answer; otherwise recurse into the deeper side. Heights are
+ *           recomputed at each level.
+ * Time: O(n log n) balanced, O(n^2) worst case  Space: O(h) recursion
+ */
 class Solution {
     public TreeNode subtreeWithAllDeepest(TreeNode root) {
         if(root == null) return null;

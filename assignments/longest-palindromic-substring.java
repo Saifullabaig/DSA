@@ -1,3 +1,11 @@
+/**
+ * Problem: Longest Palindromic Substring
+ *          (https://leetcode.com/problems/longest-palindromic-substring/)
+ * Approach: Expand around centres. For each i, expand an even-length palindrome centred between i -
+ *           1 and i and an odd-length one centred at i while the ends match, then step back to the
+ *           last matching pair and keep the longest.
+ * Time: O(n^2)  Space: O(1)
+ */
 class Solution {
     public String longestPalindrome(String s) {
         int maxLength = 1;

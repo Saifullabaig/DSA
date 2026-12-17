@@ -1,3 +1,9 @@
+/**
+ * Problem: Subsets (https://leetcode.com/problems/subsets/)
+ * Approach: Pick / not-pick recursion: for each index either include nums[index] or not, and record
+ *           the subset when all indices are decided.
+ * Time: O(2^n * n)  Space: O(n) recursion besides the output
+ */
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
         List<List<Integer>> res = new ArrayList<>();

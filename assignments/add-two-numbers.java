@@ -8,6 +8,13 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+/**
+ * Problem: Add Two Numbers (https://leetcode.com/problems/add-two-numbers/)
+ * Approach: The digits are stored in reverse order, so walk both lists together, adding digits plus
+ *           carry and appending sum % 10 to a new list behind a dummy head. The loop runs while
+ *           either list or the carry remains.
+ * Time: O(max(m, n))  Space: O(max(m, n)) for the result
+ */
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
         ListNode dummy = new ListNode();

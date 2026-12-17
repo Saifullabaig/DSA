@@ -1,3 +1,10 @@
+/**
+ * Problem: Top K Frequent Elements (https://leetcode.com/problems/top-k-frequent-elements/)
+ * Approach: Count frequencies in a hash map, push (number, frequency) pairs into a max-heap by
+ *           frequency and poll k times. (A size-k min-heap or bucket sort would be faster for large
+ *           inputs.)
+ * Time: O(n + u log u) for u distinct numbers  Space: O(u)
+ */
 class Solution {
     class Pair{
         int no;

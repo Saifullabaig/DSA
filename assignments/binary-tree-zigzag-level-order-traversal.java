@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Binary Tree Zigzag Level Order Traversal
+ *          (https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/)
+ * Approach: Normal level-order BFS, but values are written into a fixed-size array for the level:
+ *           at index i on left-to-right levels and at n - i - 1 on right-to-left levels. The
+ *           direction flag flips after every level.
+ * Time: O(n)  Space: O(w)
+ */
 class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();

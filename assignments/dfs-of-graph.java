@@ -34,6 +34,13 @@ class GFG {
 // } Driver Code Ends
 
 
+/**
+ * Problem: DFS of Graph
+ *          (https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1)
+ * Approach: Recursive depth-first search from vertex 0, visiting neighbours in adjacency-list order
+ *           and recording a node the first time it is reached.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Solution {
     // Function to return a list containing the DFS traversal of the graph.
     public ArrayList<Integer> dfsOfGraph(int V, ArrayList<ArrayList<Integer>> adj) {

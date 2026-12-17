@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Binary Tree Tilt (https://leetcode.com/problems/binary-tree-tilt/)
+ * Approach: Post-order DFS returns each subtree's sum; at every node the tilt |leftSum - rightSum|
+ *           is added to a running total.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     int sum;
     public int findTilt(TreeNode root) {

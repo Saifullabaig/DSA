@@ -1,3 +1,10 @@
+/**
+ * Problem: Evaluate Reverse Polish Notation
+ *          (https://leetcode.com/problems/evaluate-reverse-polish-notation/)
+ * Approach: Stack evaluation: push numbers; for an operator pop the right operand a and then the
+ *           left operand b, and push b op a (order matters for '-' and '/').
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int evalRPN(String[] tokens) {
         Stack<Integer> st = new Stack<Integer>();

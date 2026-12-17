@@ -1,3 +1,11 @@
+/**
+ * Problem: Number of Students Unable to Eat Lunch
+ *          (https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/)
+ * Approach: The queue order of students does not matter, since they keep rotating; only counts of
+ *           each preference do. Serve sandwiches in stack order while someone wants the top one;
+ *           when nobody does, the rest are stuck, so return the remaining students.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int countStudents(int[] students, int[] sandwiches) {
         int circleCount = 0, squareCount = 0;

@@ -1,3 +1,10 @@
+/**
+ * Problem: Car Fleet (https://leetcode.com/problems/car-fleet/)
+ * Approach: Compute each car's time to reach the target and sort cars by position, closest to the
+ *           target first. A car that would arrive later than the fleet ahead of it cannot catch up
+ *           and starts a new fleet; otherwise it joins that fleet.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
     private static class Car{
         public int position;
@@ -26,6 +33,7 @@ class Solution {
         int numFleets = 1;
         int firstCarInFleet = 0;
         for(int i=1;i<position.length;++i){
+            // Slower than the fleet in front -> never catches it, so it leads a new fleet
             if(cars[i].time > cars[firstCarInFleet].time){
                 ++numFleets;
                 firstCarInFleet = i;

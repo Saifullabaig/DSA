@@ -18,6 +18,13 @@ class Node {
 }
 */
 
+/**
+ * Problem: Clone Graph (https://leetcode.com/problems/clone-graph/)
+ * Approach: DFS with a map from node value to its clone (values are unique). Each original node is
+ *           cloned the first time it is seen and its neighbours are then cloned or looked up in the
+ *           map, so shared neighbours and cycles point to the same copy.
+ * Time: O(V + E)  Space: O(V)
+ */
 class Solution {
     public Node cloneGraph(Node node) {
         if(node == null) return null;

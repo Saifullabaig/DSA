@@ -13,6 +13,14 @@ class Node {
 }
 */
 
+/**
+ * Problem: Copy List with Random Pointer
+ *          (https://leetcode.com/problems/copy-list-with-random-pointer/)
+ * Approach: Interleaving trick without a hash map: (1) insert each node's copy right after it, (2)
+ *           set copy.random = original.random.next, (3) unweave the list into the original and the
+ *           copy.
+ * Time: O(n)  Space: O(1) extra besides the copy
+ */
 class Solution {
     public Node copyRandomList(Node head) {
         Node iter = head;
@@ -30,6 +38,7 @@ class Solution {
         iter = head;
         while(iter != null){
             if(iter.random != null){
+                // The copy of any node X sits at X.next
                 iter.next.random = iter.random.next;
             }
             iter = iter.next.next;

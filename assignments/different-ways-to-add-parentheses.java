@@ -1,3 +1,13 @@
+/**
+ * Problem: Different Ways to Add Parentheses
+ *          (https://leetcode.com/problems/different-ways-to-add-parentheses/)
+ * Approach: Divide and conquer: split the expression at every operator, recursively compute all
+ *           results of the left and right parts, and combine every pair with that operator. A
+ *           substring with no operator is just a number. (No memoisation, so equal substrings are
+ *           recomputed.)
+ * Time: exponential, proportional to the Catalan number of operators  Space: same order for the
+ *       result lists
+ */
 class Solution {
     public List<Integer> diffWaysToCompute(String input) {
         List<Integer> res = new ArrayList<>();

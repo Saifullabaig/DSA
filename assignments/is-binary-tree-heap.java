@@ -115,11 +115,19 @@ class Node{
 }
 */
 
+/**
+ * Problem: Is Binary Tree Heap (https://www.geeksforgeeks.org/problems/is-binary-tree-heap/1)
+ * Approach: A max-heap must be complete and heap-ordered. Completeness: count the n nodes and check
+ *           that every node's array-style index (root 0, children 2i + 1 and 2i + 2) is below n.
+ *           Heap order: every node must be <= its parent, checked by passing the parent value down.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     boolean isComplete(Node tree, int i, int n){
         if(tree == null){
             return true;
         }
+        // An index beyond n-1 means a gap before this node -> not complete
         if(i>=n){
             return false;
         }else{

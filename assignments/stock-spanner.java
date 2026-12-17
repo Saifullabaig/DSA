@@ -1,3 +1,9 @@
+/**
+ * Problem: Online Stock Span (https://leetcode.com/problems/online-stock-span/)
+ * Approach: Monotonic stack of (price, span). For a new price, pop every entry with price <= it and
+ *           add its span to the current span (those days are covered), then push the new entry.
+ * Time: O(1) amortised per call  Space: O(n)
+ */
 class StockSpanner {
 
     Stack<int[]> stack;

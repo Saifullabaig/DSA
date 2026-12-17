@@ -1,3 +1,10 @@
+/**
+ * Problem: Two Sum (https://leetcode.com/problems/two-sum/)
+ * Approach: One pass with a value -> index map: for each number, check whether its complement
+ *           target - nums[i] was already seen; if so return both indices, otherwise store the
+ *           current number.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int[] twoSum(int[] nums, int target) {
         Map<Integer, Integer> map = new HashMap<>();

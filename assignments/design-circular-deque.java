@@ -1,3 +1,10 @@
+/**
+ * Problem: Design Circular Deque (https://leetcode.com/problems/design-circular-deque/)
+ * Approach: Fixed array used as a ring buffer with front (index of the first element), rear (one
+ *           past the last) and an explicit size. Moving an index backwards uses (capacity + i - 1)
+ *           % capacity to stay non-negative; the size field tells full from empty.
+ * Time: O(1) per operation  Space: O(k)
+ */
 class MyCircularDeque {
     private int[] queue;
     private int front;

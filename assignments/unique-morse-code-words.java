@@ -1,3 +1,9 @@
+/**
+ * Problem: Unique Morse Code Words (https://leetcode.com/problems/unique-morse-code-words/)
+ * Approach: Translate each word into Morse by concatenating letter codes and add it to a HashSet;
+ *           the set size is the number of different transformations.
+ * Time: O(total characters)  Space: O(total characters)
+ */
 class Solution {
     public int uniqueMorseRepresentations(String[] words) {
         String[] morse = {".-","-...","-.-.","-..",".","..-.","--.","....","..",".---","-.-",".-..","--","-.","---",".--.","--.-",".-.","...","-","..-","...-",".--","-..-","-.--","--.."};

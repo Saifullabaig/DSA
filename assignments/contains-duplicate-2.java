@@ -1,3 +1,9 @@
+/**
+ * Problem: Contains Duplicate II (https://leetcode.com/problems/contains-duplicate-ii/)
+ * Approach: Map each value to the last index where it appeared. If the value appears again within k
+ *           positions of that index, return true; otherwise update the index.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
         Map<Integer, Integer> map = new HashMap<>();

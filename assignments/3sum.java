@@ -1,3 +1,10 @@
+/**
+ * Problem: 3Sum (https://leetcode.com/problems/3sum/)
+ * Approach: Sort, then fix each distinct first element and find pairs summing to -nums[i] with two
+ *           pointers on the rest. After a match, skip equal values on both sides so no triplet is
+ *           repeated; skipping equal first elements does the same for the outer loop.
+ * Time: O(n^2)  Space: O(1) extra besides the output (sorting aside)
+ */
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
         List<List<Integer>> res = new ArrayList<>();

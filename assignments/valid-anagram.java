@@ -1,3 +1,9 @@
+/**
+ * Problem: Valid Anagram (https://leetcode.com/problems/valid-anagram/)
+ * Approach: If the lengths differ, return false. Otherwise count letters up for s and down for t in
+ *           one 26-slot array; they are anagrams if every count ends at 0.
+ * Time: O(n)  Space: O(26)
+ */
 class Solution {
     public boolean isAnagram(String s, String t) {
         if(s.length() != t.length()){

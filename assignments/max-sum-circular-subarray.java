@@ -1,3 +1,12 @@
+/**
+ * Problem: Maximum Sum Circular Subarray
+ *          (https://leetcode.com/problems/maximum-sum-circular-subarray/)
+ * Approach: Kadane's algorithm run twice at once: the maximum straight subarray sum, and the
+ *           minimum subarray sum. A wrapping subarray is the total minus a minimum middle part. If
+ *           the minimum equals the total (all numbers negative), wrapping would mean an empty
+ *           subarray, so the straight maximum is returned.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int maxSubarraySumCircular(int[] nums) {
         int n = nums.length;

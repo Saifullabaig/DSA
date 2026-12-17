@@ -29,6 +29,13 @@ class GFG {
 // } Driver Code Ends
 
 
+/**
+ * Problem: Next Larger Element
+ *          (https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1)
+ * Approach: Monotonic stack scanned from right to left: pop values <= arr[i]; the remaining top is
+ *           the next greater element (or -1), then push arr[i].
+ * Time: O(n)  Space: O(n)
+ */
 class Solution
 {
     //Function to find the next greater element for each element of the array.

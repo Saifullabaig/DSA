@@ -9,6 +9,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Linked List Cycle II (https://leetcode.com/problems/linked-list-cycle-ii/)
+ * Approach: Floyd's algorithm. Once slow and fast meet inside the cycle, the distance from the head
+ *           to the cycle entry equals the distance from the meeting point to the entry, so moving
+ *           entry (from head) and slow one step at a time makes them meet at the entry.
+ * Time: O(n)  Space: O(1)
+ */
 public class Solution {
     public ListNode detectCycle(ListNode head) {
         if(head == null || head.next == null){

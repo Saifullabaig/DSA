@@ -1,3 +1,10 @@
+/**
+ * Problem: Happy Number (https://leetcode.com/problems/happy-number/)
+ * Approach: Repeatedly replace n with the sum of the squares of its digits, remembering seen values
+ *           in a HashSet. The process either reaches 1 (which then repeats) or enters a cycle; stop
+ *           at the first repeat and check whether it is 1.
+ * Time: O(log n) per step, with a small bounded number of steps  Space: O(number of steps)
+ */
 class Solution {
     public boolean isHappy(int n) {
         Set<Integer> seen = new HashSet<>();

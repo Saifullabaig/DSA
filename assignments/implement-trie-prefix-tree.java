@@ -2,6 +2,13 @@ class TrieNode{
     TrieNode children[] = new TrieNode[26];
     boolean isEndOfWord;
 }
+/**
+ * Problem: Implement Trie (Prefix Tree) (https://leetcode.com/problems/implement-trie-prefix-tree/)
+ * Approach: Each TrieNode has 26 child pointers and an end-of-word flag. insert creates missing
+ *           nodes along the word; search and startsWith walk the same path, and search additionally
+ *           requires the end flag on the last node.
+ * Time: O(L) per operation  Space: O(26 * total inserted characters)
+ */
 class Trie {
     TrieNode root;
     public Trie() {

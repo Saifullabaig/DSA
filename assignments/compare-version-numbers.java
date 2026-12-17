@@ -1,3 +1,9 @@
+/**
+ * Problem: Compare Version Numbers (https://leetcode.com/problems/compare-version-numbers/)
+ * Approach: Split both versions on '.', then compare revision by revision as integers (which
+ *           ignores leading zeros), treating missing revisions as 0.
+ * Time: O(m + n)  Space: O(m + n)
+ */
 class Solution {
     public int compareVersion(String version1, String version2) {
          String[] s1 = version1.split("\\.");

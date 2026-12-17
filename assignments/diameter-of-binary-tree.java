@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Diameter of Binary Tree (https://leetcode.com/problems/diameter-of-binary-tree/)
+ * Approach: Post-order DFS that returns each subtree's height. The longest path through a node has
+ *           lh + rh edges, so the maximum of that over all nodes is the diameter.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     int maxi = 0;
     public int diameterOfBinaryTree(TreeNode root) {

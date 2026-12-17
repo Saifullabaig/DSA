@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Sum of Root To Leaf Binary Numbers
+ *          (https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/)
+ * Approach: DFS carrying the binary number read so far: at each node shift left and add the bit (2
+ *           * sum + val). Leaves return their number, and inner nodes return the sum over both
+ *           children.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public int sumRootToLeaf(TreeNode root) {
         return find(root, 0);

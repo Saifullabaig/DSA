@@ -13,6 +13,12 @@
  *     }
  * }
  */
+/**
+ * Problem: Maximum Depth of Binary Tree
+ *          (https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+ * Approach: Recursive DFS: depth(node) = 1 + max(depth(left), depth(right)), with 0 for null.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public int maxDepth(TreeNode root) {
         if(root == null) return 0;

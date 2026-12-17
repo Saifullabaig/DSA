@@ -1,3 +1,9 @@
+/**
+ * Problem: Destination City (https://leetcode.com/problems/destination-city/)
+ * Approach: Map each city to its outgoing destination, then follow the path from any start until
+ *           reaching a city with no outgoing path; that is the destination.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public String destCity(List<List<String>> paths) {
 

@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Convert Sorted Array to Binary Search Tree
+ *          (https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
+ * Approach: Divide and conquer: the middle element of the range becomes the root and the left and
+ *           right halves become its subtrees, which keeps the tree height-balanced.
+ * Time: O(n)  Space: O(log n) recursion
+ */
 class Solution {
     public TreeNode sortedArrayToBST(int[] nums) {
         return helper(nums, 0, nums.length-1);

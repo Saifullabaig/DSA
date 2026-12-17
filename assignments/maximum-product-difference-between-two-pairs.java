@@ -1,3 +1,10 @@
+/**
+ * Problem: Maximum Product Difference Between Two Pairs
+ *          (https://leetcode.com/problems/maximum-product-difference-between-two-pairs/)
+ * Approach: The best value is (largest * second largest) - (smallest * second smallest). Track the
+ *           top two and bottom two in one pass instead of sorting.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int maxProductDifference(int[] nums) {
         int max1 = Integer.MIN_VALUE, max2 = Integer.MIN_VALUE;

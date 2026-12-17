@@ -13,6 +13,14 @@
  *     }
  * }
  */
+/**
+ * Problem: Binary Tree Level Order Traversal II
+ *          (https://leetcode.com/problems/binary-tree-level-order-traversal-ii/)
+ * Approach: Ordinary level-order BFS, but each finished level is inserted at the front of the
+ *           result so the levels come out bottom-up.
+ * Time: O(n + L^2) worst case, since add(0, ...) on an ArrayList shifts the L levels already stored
+ *       (effectively O(n) for typical trees)  Space: O(n)
+ */
 class Solution {
     public List<List<Integer>> levelOrderBottom(TreeNode root) {
         List<List<Integer>> res =new ArrayList<>();

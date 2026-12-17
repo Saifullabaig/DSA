@@ -1,3 +1,10 @@
+/**
+ * Problem: Remove Element (https://leetcode.com/problems/remove-element/)
+ * Approach: Two pointers from both ends: when nums[left] equals val, swap it with the last element
+ *           of the kept range and shrink that range; otherwise advance left. Elements before right
+ *           are the kept ones, and right is the new length.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int removeElement(int[] nums, int val) {
         if(nums.length == 0) return 0;

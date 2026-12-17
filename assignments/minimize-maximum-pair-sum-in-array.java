@@ -1,3 +1,11 @@
+/**
+ * Problem: Minimize Maximum Pair Sum in Array
+ *          (https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/)
+ * Approach: Greedy: after sorting, pair the smallest with the largest, the second smallest with the
+ *           second largest, and so on. This balances the sums, and the answer is the largest of
+ *           these pair sums.
+ * Time: O(n log n)  Space: O(n) for the stored pairs
+ */
 class Solution {
     public int minPairSum(int[] nums) {
         int n = nums.length;

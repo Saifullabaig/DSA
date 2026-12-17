@@ -13,6 +13,13 @@
  *     }
  * }
  */
+/**
+ * Problem: Symmetric Tree (https://leetcode.com/problems/symmetric-tree/)
+ * Approach: Compare the left and right subtrees as mirror images: two nodes match if both are null,
+ *           or their values are equal and the outer pair (left.left, right.right) and inner pair
+ *           (left.right, right.left) match recursively.
+ * Time: O(n)  Space: O(h) recursion
+ */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
         return solve(root.left, root.right);

@@ -1,3 +1,11 @@
+/**
+ * Problem: Set Mismatch (https://leetcode.com/problems/set-mismatch/)
+ * Approach: Math with sums: compare the actual sum S and sum of squares S2 with the expected 1..n
+ *           values. With X the duplicate and Y the missing number, S - Sn = X - Y and S2 - S2n =
+ *           X^2 - Y^2, so X + Y = (X^2 - Y^2) / (X - Y) and both follow. long avoids overflow of
+ *           the squared sums.
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int[] findErrorNums(int[] nums) {
         long n = nums.length; // size of the array

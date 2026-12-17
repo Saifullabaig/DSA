@@ -1,3 +1,10 @@
+/**
+ * Problem: Relative Ranks (https://leetcode.com/problems/relative-ranks/)
+ * Approach: Push (index, score) pairs into a max-heap by score and poll them in rank order, writing
+ *           "Gold Medal", "Silver Medal", "Bronze Medal" or the place number at each athlete's
+ *           original index.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
     public String[] findRelativeRanks(int[] score) {
         int n = score.length;

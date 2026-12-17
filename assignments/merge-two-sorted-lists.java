@@ -8,6 +8,12 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+/**
+ * Problem: Merge Two Sorted Lists (https://leetcode.com/problems/merge-two-sorted-lists/)
+ * Approach: Dummy head and a tail pointer: repeatedly link the smaller head and advance it, then
+ *           attach whatever remains of the other list.
+ * Time: O(m + n)  Space: O(1)
+ */
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
         ListNode preHead = new ListNode(-1);
