@@ -1,3 +1,11 @@
+/**
+ * Problem: Count Negative Numbers in a Sorted Matrix
+ *          (https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/)
+ * Approach: Each row is sorted in non-increasing order, so binary-search each row for the first
+ *           negative index; the row contributes n - pos negatives. searchNegative returns left,
+ *           which equals n when the row has no negatives.
+ * Time: O(m log n)  Space: O(1)
+ */
 class Solution {
     public int countNegatives(int[][] grid) {
         int count = 0;

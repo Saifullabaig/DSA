@@ -8,6 +8,14 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+/**
+ * Problem: Maximum Twin Sum of a Linked List
+ *          (https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/)
+ * Approach: Fast/slow pointers find the middle (the length is even, so fast.next.next is safe)
+ *           while the first half's values are pushed onto a stack. Walking the second half and
+ *           popping pairs each node with its twin in reverse order; track the maximum sum.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int pairSum(ListNode head) {
         Stack<Integer> st = new Stack<>();

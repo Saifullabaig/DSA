@@ -13,15 +13,27 @@
  *     }
  * }
  */
+/**
+ * Problem: Maximum Binary Tree (https://leetcode.com/problems/maximum-binary-tree/)
+ * Approach: The file holds two versions of Solution (only one can be submitted at a time). (1)
+ *           Monotonic decreasing stack: for each value, pop smaller nodes and hang the last popped
+ *           one as its left child, then attach it as the right child of the larger node left on
+ *           top; the bottom of the stack is the root. O(n) time, O(n) space. (2) Recursive divide
+ *           and conquer: pick the maximum in [l, r] as root and build the left and right subarrays
+ *           recursively. O(n^2) worst case (sorted input), O(n) recursion depth.
+ * Time: O(n) stack version / O(n^2) recursive version  Space: O(n)
+ */
 class Solution {
     public TreeNode constructMaximumBinaryTree(int[] nums) {
         Deque<TreeNode> st = new LinkedList<>();
         for(int n: nums){
             TreeNode curr = new TreeNode(n);
             while(!st.isEmpty() && st.peek().val < n){
+                // Smaller nodes to the left of curr become its left subtree; the last popped is the largest of them
                 curr.left = st.pop();
             }
             if(!st.isEmpty()){
+                // The nearest larger value to the left takes curr as its right child
                 st.peek().right = curr;
             }
             st.push(curr);

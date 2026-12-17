@@ -1,3 +1,8 @@
+/**
+ * Problem: Jewels and Stones (https://leetcode.com/problems/jewels-and-stones/)
+ * Approach: Store the jewel types in a HashSet and count how many stones are in it.
+ * Time: O(|jewels| + |stones|)  Space: O(|jewels|)
+ */
 class Solution {
     public int numJewelsInStones(String jewels, String stones) {
         Set<Character> jewelSet = new HashSet<>();

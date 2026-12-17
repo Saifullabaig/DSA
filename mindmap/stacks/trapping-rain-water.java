@@ -1,8 +1,17 @@
+/**
+ * Problem: Trapping Rain Water (https://leetcode.com/problems/trapping-rain-water/)
+ * Approach: Two pointers with running maxLeft and maxRight. Always move the side with the lower
+ *           bar: its water level is bounded by its own running maximum, because the other side is
+ *           known to have a bar at least as tall. The commented-out code is the earlier
+ *           prefix/suffix-max array version (O(n) space).
+ * Time: O(n)  Space: O(1)
+ */
 class Solution {
     public int trap(int[] height) {
      
         int i = 0, j = height.length -1, maxLeft = 0 , maxRight = 0, water = 0;
         while(i<j){
+            // Right side has a bar >= height[i], so left water depends only on maxLeft
             if(height[i]<=height[j]){
                 maxLeft = Math.max(maxLeft, height[i]);
                 water+=maxLeft - height[i];

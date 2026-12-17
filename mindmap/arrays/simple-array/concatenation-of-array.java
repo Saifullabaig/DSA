@@ -1,3 +1,9 @@
+/**
+ * Problem: Concatenation of Array (https://leetcode.com/problems/concatenation-of-array/)
+ * Approach: Allocate an array of size 2n and copy nums into the first half and again into the
+ *           second half.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int[] getConcatenation(int[] nums) {
         int n = nums.length;

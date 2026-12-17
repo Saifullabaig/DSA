@@ -1,3 +1,12 @@
+/**
+ * Problem: Find the Longest Substring Containing Vowels in Even Counts
+ *          (https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/)
+ * Approach: Prefix parity bitmask: bit (c - 'a') is toggled every time vowel c appears, so the mask
+ *           records which vowels have odd counts so far. A substring has all vowels even exactly
+ *           when the masks at its two ends are equal, so remember the first index of each mask
+ *           (mask 0 at -1) and maximise i - firstIndex.
+ * Time: O(n)  Space: O(1) (at most 32 distinct masks)
+ */
 class Solution {
     public int findTheLongestSubstring(String s) {
         return util1(s);
@@ -9,6 +18,7 @@ class Solution {
         int ans = 0;
         for (int i = 0; i < str.length(); i++) {
             if (isVowel(str.charAt(i))) {
+                // Flip this vowel's parity bit
                 mask = mask ^ (1 << (str.charAt(i) - 'a'));
                 if (hm.containsKey(mask)) {
                     ans = Math.max(ans, (i - hm.get(mask)));

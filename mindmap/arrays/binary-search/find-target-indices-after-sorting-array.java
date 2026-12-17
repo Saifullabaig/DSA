@@ -1,3 +1,11 @@
+/**
+ * Problem: Find Target Indices After Sorting Array
+ *          (https://leetcode.com/problems/find-target-indices-after-sorting-array/)
+ * Approach: No sort needed: count elements smaller than target (lessTarget) and equal to target
+ *           (countTarget). In the sorted array the targets would occupy exactly indices lessTarget
+ *           .. lessTarget + countTarget - 1.
+ * Time: O(n)  Space: O(1) besides the output
+ */
 class Solution {
     public List<Integer> targetIndices(int[] nums, int target) {
        int countTarget = 0 , lessTarget = 0;

@@ -1,3 +1,9 @@
+/**
+ * Problem: Matrix Block Sum (https://leetcode.com/problems/matrix-block-sum/)
+ * Approach: Brute force: for each cell, clamp the (2k + 1) x (2k + 1) block to the matrix bounds
+ *           and sum it directly. (A 2D prefix sum would answer each block in O(1).)
+ * Time: O(m * n * k^2)  Space: O(1) besides the output
+ */
 class Solution {
     public int[][] matrixBlockSum(int[][] mat, int k) {
         int rowLen = mat.length;

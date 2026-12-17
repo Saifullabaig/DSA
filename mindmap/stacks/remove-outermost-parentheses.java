@@ -1,3 +1,11 @@
+/**
+ * Problem: Remove Outermost Parentheses
+ *          (https://leetcode.com/problems/remove-outermost-parentheses/)
+ * Approach: Track the open depth instead of a stack, starting at 1 for the first '('. A '(' is kept
+ *           only if depth > 1 after incrementing and a ')' only if depth > 1 before decrementing,
+ *           which drops exactly the outermost pair of each primitive part.
+ * Time: O(n)  Space: O(n) for the output
+ */
 class Solution {
     public String removeOuterParentheses(String s) {
         int len = s.length();

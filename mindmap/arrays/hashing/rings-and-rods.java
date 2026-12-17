@@ -1,3 +1,9 @@
+/**
+ * Problem: Rings and Rods (https://leetcode.com/problems/rings-and-rods/)
+ * Approach: Read the string two characters at a time (colour, rod) and add the rod number to that
+ *           colour's set. Then count rods 0-9 that appear in all three colour sets.
+ * Time: O(n)  Space: O(1) (at most 10 rods per set)
+ */
 class Solution {
     public int countPoints(String rings) {
         Set<Integer> r = new HashSet<>(), g = new HashSet<>(), b = new HashSet<>();

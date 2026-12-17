@@ -1,3 +1,11 @@
+/**
+ * Problem: The K Weakest Rows in a Matrix
+ *          (https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/)
+ * Approach: Soldiers (1s) come before civilians in each row, so binary search finds the last 1; its
+ *           index (soldiers - 1) works as a strength key. Rows are sorted by (strength, index) and
+ *           the first k row indices are returned.
+ * Time: O(m log n + m log m)  Space: O(m)
+ */
 class Solution {
   public int[] kWeakestRows(int[][] mat, int k) {
     int[] ans = new int[k];

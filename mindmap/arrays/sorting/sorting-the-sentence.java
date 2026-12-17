@@ -1,3 +1,10 @@
+/**
+ * Problem: Sorting the Sentence (https://leetcode.com/problems/sorting-the-sentence/)
+ * Approach: Each shuffled word ends with its 1-based position digit, so place the word (minus that
+ *           digit) directly at index digit - 1, then join with spaces. No comparison sort is
+ *           needed.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public String sortSentence(String s) {
         String[] words = s.split(" ");

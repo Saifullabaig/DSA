@@ -1,3 +1,11 @@
+/**
+ * Problem: Remove All Adjacent Duplicates In String
+ *          (https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/)
+ * Approach: Stack of characters: if the next character equals the top, they cancel and the top is
+ *           popped, otherwise push it. The stack holds the result in reverse, so it is popped into
+ *           a StringBuilder and reversed.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public String removeDuplicates(String s) {
         Stack<Character> st = new Stack<>();

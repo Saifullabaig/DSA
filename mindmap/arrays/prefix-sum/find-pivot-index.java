@@ -1,3 +1,11 @@
+/**
+ * Problem: Find Pivot Index (https://leetcode.com/problems/find-pivot-index/)
+ * Approach: Build two inclusive running sums: suff[i] is the sum of nums[0..i] (from the left) and
+ *           pref[i] is the sum of nums[i..n-1] (from the right); the names are swapped relative to
+ *           their usual meaning. Both include nums[i], so they are equal exactly when the left and
+ *           right sums around i match; return the first such i.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int pivotIndex(int[] nums) {
         int n = nums.length;

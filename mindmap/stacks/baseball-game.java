@@ -1,3 +1,10 @@
+/**
+ * Problem: Baseball Game (https://leetcode.com/problems/baseball-game/)
+ * Approach: Simulate the record with a stack of scores: "+" pushes the sum of the top two (popped
+ *           and pushed back), "D" pushes double the top, "C" pops the last score and a number is
+ *           pushed as is. The answer is the sum of what remains.
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int calPoints(String[] operations) {
         Stack<Integer> st = new Stack<>();
