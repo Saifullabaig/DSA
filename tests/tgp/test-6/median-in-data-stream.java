@@ -20,6 +20,15 @@
 // 1 <= n <= 10000
 // 0 <= arr[i] <= 100000
 
+/**
+ * Problem: Median in a Data Stream (mock test; similar to
+ *          https://leetcode.com/problems/find-median-from-data-stream/)
+ * Approach: Two heaps: a max-heap for the smaller half and a min-heap for the larger half. Each
+ *           number goes through the max-heap into the min-heap so the halves stay ordered, then the
+ *           heaps are rebalanced so the max-heap holds the extra element. The median is its top, or
+ *           the floor of the average of both tops when the sizes are equal.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
     public List<Integer> findMedian(List<Integer> arr, int n) {
    // write your code here
@@ -28,6 +37,7 @@ class Solution {
       List<Integer> res = new ArrayList<>();
       for(int i=0;i<arr.size();i++){
         maxHeap.offer(arr.get(i));
+        // Pass the largest of the lower half up so every lower value <= every upper value
         minHeap.offer(maxHeap.poll());
 
         if(maxHeap.size() < minHeap.size()){

@@ -1,3 +1,11 @@
+/**
+ * Problem: Combination Sum II (mock-test version; same as
+ *          https://leetcode.com/problems/combination-sum-ii/)
+ * Approach: Backtracking on the sorted array where each element is used at most once (recurse with
+ *           i + 1). At each depth, skip a value equal to the previous one so duplicate combinations
+ *           are not generated, and stop the loop as soon as a value exceeds the remaining target.
+ * Time: O(2^n * n) in the worst case  Space: O(n) recursion depth besides the output
+ */
 class Solution {
       public List<List<Integer>> combinationSum2(int[] arr, int target) { 
         Arrays.sort(arr);
@@ -11,6 +19,7 @@ class Solution {
           return;
         }
       for(int i=ind;i<arr.length;i++){
+        // Same value already tried at this depth -> would repeat a combination
         if(i>ind && arr[i] == arr[i-1]) continue;
         if(arr[i]>target){
           break;

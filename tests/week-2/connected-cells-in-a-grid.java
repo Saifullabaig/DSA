@@ -10,6 +10,14 @@ import java.util.stream.*;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 
+/**
+ * Problem: Connected Cells in a Grid (HackerRank:
+ *          https://www.hackerrank.com/challenges/connected-cell-in-a-grid/problem)
+ * Approach: Flood fill: start a DFS from every 1 cell, count the cells in its region across all 8
+ *           directions and set visited cells to 0 so they are not counted again. Return the largest
+ *           region size. The input matrix is modified.
+ * Time: O(n * m)  Space: O(n * m) recursion depth in the worst case
+ */
 class Result {
 
     /*

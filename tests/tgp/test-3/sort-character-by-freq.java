@@ -1,3 +1,10 @@
+/**
+ * Problem: Sort Characters By Frequency
+ *          (https://leetcode.com/problems/sort-characters-by-frequency/)
+ * Approach: Count character frequencies in a HashMap, then pull characters from a max-heap ordered
+ *           by frequency (ties broken by character) and append each one freq times.
+ * Time: O(n + u log u) for u distinct characters  Space: O(u + n)
+ */
 class Solution {
     class Pair{
         char ch;

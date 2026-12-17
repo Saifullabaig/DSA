@@ -1,3 +1,12 @@
+/**
+ * Problem: Group Anagrams, printed in sorted order (a variant of
+ *          https://leetcode.com/problems/group-anagrams/)
+ * Approach: Use each word's sorted characters as a hash map key, so anagrams fall into the same
+ *           group. Each group is then sorted, groups are ordered by their first word, and they are
+ *           printed one group per line.
+ * Time: O(n * k log k + n log n) for n words of length up to k (sorting groups adds a log factor)
+ *       Space: O(n * k)
+ */
 class Solution {
     public void groupAnagrams(String[] strs) {
         // Your logic for grouping anagrams goes here

@@ -63,6 +63,15 @@ Constraints:
 
 It is guaranteed that the queue can be reconstructed.
 */
+/**
+ * Problem: Queue Reconstruction by Height (mock-test version; same as
+ *          https://leetcode.com/problems/queue-reconstruction-by-height/)
+ * Approach: Greedy: sort by height descending, and by k ascending for equal heights. Insert each
+ *           person at index k of the result list; everyone already placed is at least as tall, so
+ *           exactly k of them end up in front, and shorter people inserted later do not change that
+ *           count.
+ * Time: O(n^2) (list insertions)  Space: O(n)
+ */
 class Solution {
   public int[][] reconstructQueue(int[][] people) {
     //Write your code here 

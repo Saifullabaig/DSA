@@ -1,3 +1,9 @@
+/**
+ * Problem: Rotate Image (mock-test version; same as https://leetcode.com/problems/rotate-image/)
+ * Approach: Rotating 90 degrees clockwise equals transposing the matrix (swap across the main
+ *           diagonal) and then reversing every row. Both steps are done in place.
+ * Time: O(n^2)  Space: O(1)
+ */
 class Solution {
     public static List<List<Integer>> rotateImage(List<List<Integer>> matrix) { 
        int n = matrix.size();

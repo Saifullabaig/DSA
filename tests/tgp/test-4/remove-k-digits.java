@@ -1,3 +1,10 @@
+/**
+ * Problem: Remove K Digits (https://leetcode.com/problems/remove-k-digits/)
+ * Approach: Greedy monotonic increasing stack: while k > 0 and the previous digit is larger than
+ *           the current one, removing it makes the number smaller. Any remaining removals come off
+ *           the end, then leading zeros are stripped (keeping at least one digit).
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public String removeKdigits(String num, int k) {
       //Write your code here;

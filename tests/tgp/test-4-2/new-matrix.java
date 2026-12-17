@@ -1,3 +1,12 @@
+/**
+ * Problem: Set Matrix Zeroes (mock-test version that prints the result; same idea as
+ *          https://leetcode.com/problems/set-matrix-zeroes/)
+ * Approach: Use the first row and first column as marker arrays to get O(1) extra space. Because
+ *           matrix[0][0] cannot mark both row 0 and column 0, column 0 gets its own flag col0. The
+ *           second pass runs bottom-right to top-left so the markers are read before they are
+ *           overwritten.
+ * Time: O(m * n)  Space: O(1)
+ */
 class Solution {
     public void solve(int m, int n, int[][] matrix) {
       int col0=1;
@@ -11,6 +20,7 @@ class Solution {
         }
       }
 
+      // Go backwards so row 0 / column 0 markers are applied last
       for(int i=m-1;i>=0;i--){
         for(int j=n-1;j>=1;j--){
           if(matrix[i][0] == 0 || matrix[0][j] == 0){

@@ -10,6 +10,12 @@ import java.util.stream.*;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 
+/**
+ * Problem: Sparse Arrays (HackerRank: https://www.hackerrank.com/challenges/sparse-arrays/problem)
+ * Approach: Count every input string in a HashMap, then answer each query with its count (0 if
+ *           absent).
+ * Time: O(n + q) average (plus string hashing)  Space: O(n)
+ */
 class Result {
 
     /*

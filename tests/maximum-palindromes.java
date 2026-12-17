@@ -10,6 +10,16 @@ import java.util.stream.*;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 
+/**
+ * Problem: Maximum Palindromes (HackerRank:
+ *          https://www.hackerrank.com/challenges/maximum-palindromes/problem)
+ * Approach: Not solved: initialize and answerQuery are still the empty HackerRank template, so this
+ *           file does not compile. The intended approach is prefix counts of each letter so a query
+ *           can read letter frequencies of s[l..r] in O(26), then count the longest palindromes as
+ *           (pairs)! / product(pairs_c!) times the number of odd letters available for the middle,
+ *           using modular factorials and inverses.
+ * Time: n/a  Space: n/a
+ */
 class Result {
 
     /*

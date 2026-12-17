@@ -34,6 +34,15 @@ n == nums.length == cost.length
 1 <= nums[i], cost[i] <= 1000000
 */
 
+/**
+ * Problem: Minimum Cost to Make Array Equal (mock-test version; same as
+ *          https://leetcode.com/problems/minimum-cost-to-make-array-equal/)
+ * Approach: The total cost sum(cost[i] * |nums[i] - x|) is minimised at the weighted median: sort
+ *           (num, cost) pairs by num and walk until the accumulated cost reaches half of the total
+ *           cost; that num is the target x. Then add up the cost of moving every element to x.
+ *           Note: ans is an int, so very large inputs could overflow.
+ * Time: O(n log n)  Space: O(n)
+ */
 class Solution {
   public int minCost(List<Integer> nums, List<Integer> cost) {
     //Write your code here; 
@@ -52,6 +61,7 @@ class Solution {
             }
         });
         
+        // Half of the total weight: the weighted median is where the running cost crosses it
         long N = (sum + 1) / 2;
         int x = -1;
         

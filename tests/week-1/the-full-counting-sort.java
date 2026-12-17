@@ -10,6 +10,16 @@ import java.util.stream.*;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 
+/**
+ * Problem: The Full Counting Sort (HackerRank:
+ *          https://www.hackerrank.com/challenges/countingsort4/problem)
+ * Approach: Stable counting sort with one bucket (StringBuilder) per key 0..100. Each string is
+ *           appended to its key's bucket in input order, with the first half replaced by "-", so
+ *           equal keys keep their original order. Buckets are printed in key order by iterating the
+ *           set of used keys; this relies on a HashSet of small Integers iterating in ascending
+ *           order (their hash is their value).
+ * Time: O(n + 100)  Space: O(n)
+ */
 class Result {
 
     /*

@@ -1,4 +1,12 @@
 import java.util.*;
+/**
+ * Problem: Fractional Knapsack (mock-test version; same idea as
+ *          https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1)
+ * Approach: Greedy by value-to-weight ratio: sort items by ratio in descending order and take whole
+ *           items while they fit. The first item that does not fit is taken fractionally to fill
+ *           the remaining capacity, and the loop stops.
+ * Time: O(N log N)  Space: O(N)
+ */
 class Solution {
   class Item{
     int value;

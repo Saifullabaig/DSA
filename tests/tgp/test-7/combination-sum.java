@@ -1,4 +1,13 @@
 
+/**
+ * Problem: Combination Sum (mock-test version; same as
+ *          https://leetcode.com/problems/combination-sum/)
+ * Approach: Pick / not-pick backtracking. At index i, either take nums[i] again (stay at i, since
+ *           numbers can be reused) if it still fits in the target, or move on to i + 1. A
+ *           combination is recorded when the index reaches the end with target 0.
+ * Time: exponential, about O(2^(target / min(nums)) * k) for output length k  Space: O(target /
+ *       min(nums)) recursion depth
+ */
 class Solution {
  public List<List<Integer>> combinationSum(int[] nums, int target) { 
         Arrays.sort(nums);

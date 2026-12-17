@@ -24,6 +24,15 @@
 // ai != bi
 // There are no repeated connections.
 
+/**
+ * Problem: Critical Connections in a Network
+ *          (https://leetcode.com/problems/critical-connections-in-a-network/)
+ * Approach: Tarjan's bridge-finding algorithm. DFS assigns each node a discovery time disc[u] and a
+ *           low-link low[u], the earliest discovery time reachable from u's subtree using one back
+ *           edge. A tree edge (u, v) is a bridge exactly when low[v] > disc[u], meaning v's subtree
+ *           has no other way back to u or its ancestors.
+ * Time: O(V + E)  Space: O(V + E)
+ */
 class Solution {
     
     private int time = 0;
@@ -59,10 +68,12 @@ class Solution {
 
                 low[u] = Math.min(low[u], low[v]);
 
+                // v's subtree cannot reach u or above without this edge -> bridge
                 if (low[v] > disc[u]) {
                     result.add(Arrays.asList(u, v));
                 }
             } else if (v != parent) {
+                // Back edge to an ancestor (skipping the edge to the parent)
                 low[u] = Math.min(low[u], disc[v]);
             }
         }

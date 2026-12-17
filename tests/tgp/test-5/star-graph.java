@@ -28,6 +28,13 @@ The given edges represent a valid star graph.
 */
 
 import java.util.*;
+/**
+ * Problem: Find Center of Star Graph (mock-test version; same as
+ *          https://leetcode.com/problems/find-center-of-star-graph/)
+ * Approach: Count the degree of every node; the center is the node that appears in all n - 1 edges.
+ *           (Comparing the endpoints of just the first two edges would also find it in O(1).)
+ * Time: O(n)  Space: O(n)
+ */
 class Solution {
     public int findCenter(int[][] e) {
       Map<Integer, Integer> freq = new HashMap<>();

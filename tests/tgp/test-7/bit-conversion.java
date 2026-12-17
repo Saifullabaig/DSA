@@ -24,6 +24,14 @@ Flip the third bit from the right: 1011 -> 1111.
 Flip the fourth bit from the right: 1111 -> 0111. It can be shown we cannot convert 10 to 7 in less than 3 steps. Hence, we return 3.
 */
 
+/**
+ * Problem: Minimum Bit Flips to Convert Number (mock-test version; same as
+ *          https://leetcode.com/problems/minimum-bit-flips-to-convert-number/)
+ * Approach: The bits that must change are the set bits of start ^ goal. The loop isolates the
+ *           lowest differing bit with x & -x, flips it in start and recomputes the XOR, counting
+ *           one flip per differing bit.
+ * Time: O(number of differing bits) <= O(32)  Space: O(1)
+ */
 class Solution {
     public int minBitFlips(int start, int goal) {
       //Write your code here; 

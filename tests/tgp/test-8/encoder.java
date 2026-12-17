@@ -24,6 +24,17 @@ words[0] = "time", the substring of s starting from indices[0] = 0 to the next '
 words[1] = "me", the substring of s starting from indices[1] = 2 to the next '#' is underlined in "time#bell#"
 words[2] = "bell", the substring of s starting from indices[2] = 5 to the next '#' is underlined in "time#bell#"
 */
+/**
+ * Problem: Short Encoding of Words (mock-test "Encoder"; same as
+ *          https://leetcode.com/problems/short-encoding-of-words/)
+ * Approach: A word can share the encoding of another word it is a suffix of, so all words are
+ *           inserted reversed into a trie and only words that are not suffixes of another should be
+ *           counted (length + 1 for the '#'). Note: as written, the check uses startsWith on the
+ *           same reversed words that were inserted, which is always true, so every word is counted
+ *           and suffix words are not removed (e.g. ["time", "me"] gives 8 instead of 5). Counting
+ *           only reversed words that end at a leaf of the trie, once each, would fix it.
+ * Time: O(total characters)  Space: O(26 * total characters)
+ */
 class Solution {
   class TrieNode{
     TrieNode[]  children;

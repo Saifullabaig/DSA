@@ -10,6 +10,13 @@ import java.util.stream.*;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 
+/**
+ * Problem: Find the Median (HackerRank:
+ *          https://www.hackerrank.com/challenges/find-the-median/problem)
+ * Approach: Sort the list and return the middle element; n is guaranteed to be odd, so index n / 2
+ *           is the median.
+ * Time: O(n log n)  Space: O(1) extra (sorting aside)
+ */
 class Result {
 
     /*
