@@ -1,25 +1,44 @@
 # Data Structures and Algorithms
 
-My Java solutions to about 390 data structures and algorithms problems, mostly from
-[LeetCode](https://leetcode.com/), plus some from
-[GeeksforGeeks](https://www.geeksforgeeks.org/), HackerRank, InterviewBit and Coding Ninjas.
-I wrote them while working through a structured DSA course and my own practice, from 2022 to 2024.
+About 390 problems I've solved in Java, mostly LeetCode with some GeeksforGeeks, HackerRank, InterviewBit and Coding Ninjas, each with a short note on the approach and its complexity.
 
-The repo is a solution archive, not a buildable project. Each file is a standalone
-answer that you can paste into the judge it came from.
+![Java](https://img.shields.io/badge/Java-solutions-orange?logo=openjdk)
+![Problems](https://img.shields.io/badge/problems-390-blue)
+![LeetCode](https://img.shields.io/badge/mostly-LeetCode-FFA116?logo=leetcode)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-## How the repo is organised
+## How I practise
 
-| Folder | What it contains |
-| --- | --- |
-| [`assignments/`](assignments) | The bulk of the work: one file per problem from course assignments and daily practice. It covers arrays, strings, linked lists, stacks and queues, trees and BSTs, heaps, graphs, backtracking, greedy, dynamic programming and a few SQL questions. The folder is flat, so search by problem name. |
-| [`lectures/`](lectures) | Problems solved during lectures, grouped by the technique being taught. |
-| [`mindmap/`](mindmap) | A topic-by-topic drill list. Each subfolder practises one pattern on easy and medium problems. |
-| [`tests/`](tests) | Timed assessments. `tests/week-*` are weekly HackerRank-style tests and `tests/tgp/test-*` are numbered mock tests. The two files at the top of `tests/` are standalone HackerRank tests. |
+I wrote these between 2022 and 2024, first while working through a structured DSA course and then as my own daily practice. The routine was simple: learn a technique in a lecture, drill it on a run of easy and medium problems until the pattern felt obvious, then mix it back in with everything else in the assignments and timed tests.
+
+Later I went back through every file and added a header that says, in a few lines, what the idea is and what it costs. Writing the approach out in plain words is the part that actually made things stick, and it means I can skim the repo before an interview instead of re-reading code.
+
+This is a solution archive, not a buildable project. Each file is a standalone answer you can paste into the judge it came from.
+
+## What every file looks like
+
+Every solution starts with (or, for GeeksforGeeks files that keep the site's driver code, contains) a header like this:
+
+```java
+/**
+ * Problem: Two Sum (https://leetcode.com/problems/two-sum/)
+ * Approach: One pass with a value -> index map: for each number, check whether its complement
+ *           target - nums[i] was already seen; if so return both indices, otherwise store the
+ *           current number.
+ * Time: O(n)  Space: O(n)
+ */
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        // ...
+    }
+}
+```
+
+The `Problem:` line links to the original wherever one exists. When I solved a problem more than one way, each file's header says which approach it takes.
 
 ## Topic index
 
-| Topic | # problems | Folder |
+| Topic | Problems | Folder |
 | --- | ---: | --- |
 | Assignments (mixed topics) | 267 | [`assignments/`](assignments) |
 | Graphs (BFS/DFS, topo sort, shortest paths, MST, DSU) | 36 | [`lectures/graphs/`](lectures/graphs) |
@@ -38,42 +57,64 @@ answer that you can paste into the judge it came from.
 | Weekly and HackerRank tests | 6 | [`tests/`](tests) |
 | **Total** | **390** | |
 
-The same problem sometimes appears in more than one section, for example once as a drill
-and again as an assignment. Each copy is the solution I wrote at that point.
+The assignments folder is the bulk of the work and covers arrays, strings, linked lists, stacks and queues, trees and BSTs, heaps, graphs, backtracking, greedy, dynamic programming and a few SQL questions. A handful of problems show up in two places (say, once as a drill and again as an assignment). I kept both, since each is what I wrote at that point.
 
-## Conventions
+## A few I'd point you to
 
-- **File name = problem slug.** `two-sum.java` is
-  `https://leetcode.com/problems/two-sum/`. Problems from other sites use their own slug,
-  and many of those files end with a comment linking to the original problem.
-- **Class name.** LeetCode answers use the judge's required `class Solution` (or the design
-  class, such as `LRUCache` or `MinStack`). GeeksforGeeks answers often keep the site's
-  driver code.
-- **No packages or build files.** Many files declare the same class name, so the tree does
-  not compile as one project. This is expected.
-- **Alternative approaches** to the same problem get a suffix, for example
-  `merge-k-sorted-lists-1.java` / `-2.java` or
-  `longest-substring-without-repeating-characters-hashmap.java`. A numeric suffix can also
-  be part of the real slug (`house-robber-2`, `n-queens-2`), so check the problem title.
+If you only open five files, make it these:
+
+| Problem | Technique | Complexity |
+| --- | --- | --- |
+| [LRU Cache](assignments/lru-cache.java) | Hash map plus doubly linked list with sentinel nodes | O(1) per operation |
+| [Sliding Window Maximum](assignments/sliding-window-maximum.java) | Monotonic deque of indices | O(n) |
+| [Find Median from Data Stream](assignments/find-median-from-data-stream.java) | Two heaps, one per half | O(log n) per insert |
+| [Accounts Merge](lectures/graphs/accounts-merge.java) | Disjoint set union over accounts | about O(N log N) |
+| [Sudoku Solver](assignments/sudoku-solver.java) | Backtracking with row, column and box checks | exponential worst case |
+
+## How the repo is organised
+
+| Folder | What's in it |
+| --- | --- |
+| [`assignments/`](assignments) | One file per problem from course assignments and daily practice. The folder is flat, so search by name. |
+| [`lectures/`](lectures) | Problems solved in lectures, grouped by the technique being taught. |
+| [`mindmap/`](mindmap) | A topic-by-topic drill list. Each subfolder practises one pattern on easy and medium problems. |
+| [`tests/`](tests) | Timed assessments: `tests/week-*` are weekly HackerRank-style tests, `tests/tgp/test-*` are numbered mock tests, and the two files at the top level are standalone HackerRank tests. |
+
+## Finding a problem
+
+File names are the problem's slug in lowercase kebab-case, so `two-sum.java` is `https://leetcode.com/problems/two-sum/`.
+
+1. On GitHub, press `t` and type part of the name. Locally:
+
+   ```bash
+   find . -name '*rotting-oranges*'
+   ```
+
+2. To browse by technique instead, search the headers. For example, every solution that uses a monotonic stack or deque:
+
+   ```bash
+   grep -rl "Approach:.*[Mm]onotonic" .
+   ```
+
+3. Open the problem on the judge from the `Problem:` link and paste the file in.
+
+A few naming quirks:
+
+- **Alternative approaches** get a suffix, like `merge-k-sorted-lists-1.java` and `-2.java`, or `longest-substring-without-repeating-characters-hashmap.java`. A number can also be part of the real slug (`house-robber-2`, `n-queens-2`), so check the title in the header.
+- **Class names** follow the judge. LeetCode files use `class Solution` (or the design class, such as `LRUCache` or `MinStack`). GeeksforGeeks files often keep the site's driver code.
 - **SQL** answers (MySQL) use the `.sql` extension.
-- Names are lowercase kebab-case throughout.
+- **No packages or build files.** Plenty of files declare the same class name, so the tree doesn't compile as one project. That's expected.
 
-## How to use it
+## Running one locally
 
-1. Find a problem by name, using GitHub's file finder (press `t`) or
-   `find . -name '*rotting-oranges*'`.
-2. Open the problem on the judge using the slug in the file name.
-3. Paste the file into the editor and submit.
-
-To run a single file locally with JDK 11 or later:
+About 30 files keep a `main` method (mostly GeeksforGeeks driver code), and those run directly with JDK 11 or later by feeding the judge's input format on stdin:
 
 ```bash
-java assignments/two-sum.java   # only works for files that have a main method
+printf '1\n3\n4\n1 2 3\n4 5 1\n' | java assignments/knapsack.java   # prints 3
 ```
 
-Most LeetCode-style files have no `main`, so add a small driver or use the judge.
+Most LeetCode-style files have no `main`, so either add a small driver or just use the judge.
 
 ## License
 
-[MIT](LICENSE). Copyright for the problem statements stays with the sites that published
-them. This repo only contains my solutions.
+[MIT](LICENSE). The problem statements belong to the sites that published them. This repo only has my solutions.
