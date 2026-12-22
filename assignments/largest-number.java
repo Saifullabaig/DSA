@@ -15,7 +15,7 @@ class Solution {
             public int compare(String A, String B){
                 String AB = A+B;
                 String BA = B+A;
-                return AB.compareTo(BA) > 0 ? -1 : 1; 
+                return BA.compareTo(AB);
             }
         });
 
