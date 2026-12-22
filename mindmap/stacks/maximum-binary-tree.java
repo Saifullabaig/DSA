@@ -15,12 +15,12 @@
  */
 /**
  * Problem: Maximum Binary Tree (https://leetcode.com/problems/maximum-binary-tree/)
- * Approach: The file holds two versions of Solution (only one can be submitted at a time). (1)
- *           Monotonic decreasing stack: for each value, pop smaller nodes and hang the last popped
- *           one as its left child, then attach it as the right child of the larger node left on
- *           top; the bottom of the stack is the root. O(n) time, O(n) space. (2) Recursive divide
- *           and conquer: pick the maximum in [l, r] as root and build the left and right subarrays
- *           recursively. O(n^2) worst case (sorted input), O(n) recursion depth.
+ * Approach: The file holds two versions. (1) Solution, monotonic decreasing stack: for each value,
+ *           pop smaller nodes and hang the last popped one as its left child, then attach it as the
+ *           right child of the larger node left on top; the bottom of the stack is the root. O(n)
+ *           time, O(n) space. (2) SolutionRecursive, divide and conquer: pick the maximum in [l, r]
+ *           as root and build the left and right subarrays recursively. O(n^2) worst case (sorted
+ *           input), O(n) recursion depth. Rename it to Solution to submit it.
  * Time: O(n) stack version / O(n^2) recursive version  Space: O(n)
  */
 class Solution {
@@ -42,7 +42,7 @@ class Solution {
     }
 }
 
-class Solution {
+class SolutionRecursive {
     public TreeNode constructMaximumBinaryTree(int[] nums) {
         if(nums==null || nums.length==0) return null;
         return helper(nums,0,nums.length-1);
@@ -62,4 +62,4 @@ class Solution {
     }
 }
 
-https://leetcode.com/problems/maximum-binary-tree/
+//https://leetcode.com/problems/maximum-binary-tree/

@@ -16,8 +16,7 @@
 /**
  * Problem: Same Tree (https://leetcode.com/problems/same-tree/)
  * Approach: Recursive comparison: two trees are the same if both are null, or both exist with equal
- *           values and their left and right subtrees are the same. Note: the class's closing brace
- *           is missing in this file.
+ *           values and their left and right subtrees are the same.
  * Time: O(n)  Space: O(h) recursion
  */
 class Solution {
@@ -30,5 +29,5 @@ class Solution {
             return false;
         }
     }
-
+}
 //https://leetcode.com/problems/same-tree/

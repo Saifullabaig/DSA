@@ -25,4 +25,4 @@ class Solution {
 
     }
 }
-https://leetcode.com/problems/number-of-pairs-of-interchangeable-rectangles/
+//https://leetcode.com/problems/number-of-pairs-of-interchangeable-rectangles/
