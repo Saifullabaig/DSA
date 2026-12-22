@@ -10,4 +10,4 @@ class Solution {
         return n%2 == 0;
     }
 }
-https://leetcode.com/problems/divisor-game/
+//https://leetcode.com/problems/divisor-game/

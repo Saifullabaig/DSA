@@ -28,11 +28,9 @@ words[2] = "bell", the substring of s starting from indices[2] = 5 to the next '
  * Problem: Short Encoding of Words (mock-test "Encoder"; same as
  *          https://leetcode.com/problems/short-encoding-of-words/)
  * Approach: A word can share the encoding of another word it is a suffix of, so all words are
- *           inserted reversed into a trie and only words that are not suffixes of another should be
- *           counted (length + 1 for the '#'). Note: as written, the check uses startsWith on the
- *           same reversed words that were inserted, which is always true, so every word is counted
- *           and suffix words are not removed (e.g. ["time", "me"] gives 8 instead of 5). Counting
- *           only reversed words that end at a leaf of the trie, once each, would fix it.
+ *           inserted reversed into a trie. A word that is a suffix of another then ends at an inner
+ *           node, so only words that end at a leaf are counted (length + 1 for the '#'). A set of
+ *           the words makes sure duplicates are counted once.
  * Time: O(total characters)  Space: O(26 * total characters)
  */
 class Solution {
@@ -59,13 +57,19 @@ class Solution {
       }
       node.isEndOfWord = true;
     }
-    public boolean startsWith(String prefix){
+    // True if the word was inserted and no longer word continues past it
+    public boolean endsAtLeaf(String word){
       TrieNode node = root;
-      for(char c: prefix.toCharArray()){
+      for(char c: word.toCharArray()){
         if(node.children[c - 'a'] == null){
           return false;
         }
         node= node.children[c - 'a'];
+      }
+      for(TrieNode child: node.children){
+        if(child != null){
+          return false;
+        }
       }
       return true;
     }
@@ -77,8 +81,8 @@ class Solution {
         trie.insert(new StringBuilder(word).reverse().toString());
       }
       int result = 0;
-      for(String word: W){
-        if(trie.startsWith(new StringBuilder(word).reverse().toString())){
+      for(String word: new HashSet<>(Arrays.asList(W))){
+        if(trie.endsAtLeaf(new StringBuilder(word).reverse().toString())){
           result += word.length() + 1;
         }
       }

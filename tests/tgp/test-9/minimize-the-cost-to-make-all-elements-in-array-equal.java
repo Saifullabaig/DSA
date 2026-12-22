@@ -40,11 +40,12 @@ n == nums.length == cost.length
  * Approach: The total cost sum(cost[i] * |nums[i] - x|) is minimised at the weighted median: sort
  *           (num, cost) pairs by num and walk until the accumulated cost reaches half of the total
  *           cost; that num is the target x. Then add up the cost of moving every element to x.
- *           Note: ans is an int, so very large inputs could overflow.
+ *           The cost is computed and returned as a long: with the given limits it can reach about
+ *           1e16.
  * Time: O(n log n)  Space: O(n)
  */
 class Solution {
-  public int minCost(List<Integer> nums, List<Integer> cost) {
+  public long minCost(List<Integer> nums, List<Integer> cost) {
     //Write your code here; 
     int n = nums.size();
         List<Pair> arr = new ArrayList<>();
@@ -73,10 +74,10 @@ class Solution {
             }
         }
         
-        int ans = 0;
+        long ans = 0;
         
         for (int i = 0; i < n; i++) {
-            ans += Math.abs(x * cost.get(i) - nums.get(i) * cost.get(i));
+            ans += (long) Math.abs(x - nums.get(i)) * cost.get(i);
         }
         
         return ans;
