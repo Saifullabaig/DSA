@@ -1,11 +1,10 @@
 # Data Structures and Algorithms
 
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg" width="100%" alt="Problems in the five largest topic folders, one block each. Graphs has by far the most, followed by stacks, binary search, sorting and bit manipulation."></picture>
+
 About 390 problems I've solved in Java, mostly LeetCode with some GeeksforGeeks, HackerRank, InterviewBit and Coding Ninjas, each with a short note on the approach and its complexity.
 
-![Java](https://img.shields.io/badge/Java-solutions-orange?logo=openjdk)
-![Problems](https://img.shields.io/badge/problems-390-blue)
-![LeetCode](https://img.shields.io/badge/mostly-LeetCode-FFA116?logo=leetcode)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
+Java · mostly LeetCode · MIT license
 
 ## How I practise
 
