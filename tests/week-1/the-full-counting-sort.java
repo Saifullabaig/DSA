@@ -15,9 +15,8 @@ import static java.util.stream.Collectors.toList;
  *          https://www.hackerrank.com/challenges/countingsort4/problem)
  * Approach: Stable counting sort with one bucket (StringBuilder) per key 0..100. Each string is
  *           appended to its key's bucket in input order, with the first half replaced by "-", so
- *           equal keys keep their original order. Buckets are printed in key order by iterating the
- *           set of used keys; this relies on a HashSet of small Integers iterating in ascending
- *           order (their hash is their value).
+ *           equal keys keep their original order. Buckets are printed by looping over the keys from
+ *           0 to 100, so the output is always in key order.
  * Time: O(n + 100)  Space: O(n)
  */
 class Result {
@@ -32,7 +31,6 @@ class Result {
     // Write your code here
         int x = 100;
         int n = arr.size();
-        Set<Integer> indexes = new HashSet<>();
         List<StringBuilder> strings = new ArrayList<>();
         for(int i=0;i<=x;i++)
         {
@@ -47,10 +45,8 @@ class Result {
                 letter = "-";
             }
             strings.get(index).append(letter + " ");
-            
-            indexes.add(index);
         }
-        for(int index: indexes){
+        for(int index=0;index<=x;index++){
             System.out.print(strings.get(index).toString());
         }
 
