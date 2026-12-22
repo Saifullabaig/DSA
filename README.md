@@ -15,6 +15,8 @@ Later I went back through every file and added a header that says, in a few line
 
 This is a solution archive, not a buildable project. Each file is a standalone answer you can paste into the judge it came from.
 
+On every push, [a small script](scripts/CheckSyntax.java) checks that every Java file parses. It doesn't check that they pass the judge.
+
 ## What every file looks like
 
 Every solution starts with (or, for GeeksforGeeks files that keep the site's driver code, contains) a header like this:
@@ -34,13 +36,13 @@ class Solution {
 }
 ```
 
-The `Problem:` line links to the original wherever one exists. When I solved a problem more than one way, each file's header says which approach it takes.
+The `Problem:` line links to the original wherever one exists. When I solved a problem more than one way, the header says which approach each file or class takes.
 
 ## Topic index
 
 | Topic | Problems | Folder |
 | --- | ---: | --- |
-| Assignments (mixed topics) | 267 | [`assignments/`](assignments) |
+| Assignments (mixed topics) | 266 | [`assignments/`](assignments) |
 | Graphs (BFS/DFS, topo sort, shortest paths, MST, DSU) | 36 | [`lectures/graphs/`](lectures/graphs) |
 | Bit manipulation | 7 | [`lectures/bit-wise/`](lectures/bit-wise) |
 | Common patterns (two pointers, sliding window, prefix XOR) | 5 | [`lectures/patterns/`](lectures/patterns) |
@@ -55,9 +57,9 @@ The `Problem:` line links to the original wherever one exists. When I solved a p
 | Strings | 2 | [`mindmap/strings/`](mindmap/strings) |
 | Mock tests | 21 | [`tests/tgp/`](tests/tgp) |
 | Weekly and HackerRank tests | 6 | [`tests/`](tests) |
-| **Total** | **390** | |
+| **Total** | **389** | |
 
-The assignments folder is the bulk of the work and covers arrays, strings, linked lists, stacks and queues, trees and BSTs, heaps, graphs, backtracking, greedy, dynamic programming and a few SQL questions. A handful of problems show up in two places (say, once as a drill and again as an assignment). I kept both, since each is what I wrote at that point.
+The assignments folder is the bulk of the work and covers arrays, strings, linked lists, stacks and queues, trees and BSTs, heaps, graphs, backtracking, greedy, dynamic programming and two SQL questions. It also has my notes from a [time complexity quiz](assignments/time-complexity.md), which I don't count as a problem. A handful of problems show up in two places (say, once as a drill and again as an assignment). I kept both, since each is what I wrote at that point.
 
 ## A few I'd point you to
 
@@ -101,19 +103,19 @@ File names are the problem's slug in lowercase kebab-case, so `two-sum.java` is 
 A few naming quirks:
 
 - **Alternative approaches** get a suffix, like `merge-k-sorted-lists-1.java` and `-2.java`, or `longest-substring-without-repeating-characters-hashmap.java`. A number can also be part of the real slug (`house-robber-2`, `n-queens-2`), so check the title in the header.
-- **Class names** follow the judge. LeetCode files use `class Solution` (or the design class, such as `LRUCache` or `MinStack`). GeeksforGeeks files often keep the site's driver code.
+- **Class names** follow the judge. LeetCode files use `class Solution` (or the design class, such as `LRUCache` or `MinStack`). GeeksforGeeks files often keep the site's driver code. Two files hold a second version under its own name (`SolutionBfs`, `SolutionRecursive`), so rename that class to `Solution` to submit it.
 - **SQL** answers (MySQL) use the `.sql` extension.
 - **No packages or build files.** Plenty of files declare the same class name, so the tree doesn't compile as one project. That's expected.
 
 ## Running one locally
 
-About 30 files keep a `main` method (mostly GeeksforGeeks driver code), and those run directly with JDK 11 or later by feeding the judge's input format on stdin:
+32 files keep a `main` method (mostly GeeksforGeeks driver code). In 24 of them it's in the first class, so they run directly with JDK 11 or later by feeding the judge's input format on stdin:
 
 ```bash
 printf '1\n3\n4\n1 2 3\n4 5 1\n' | java assignments/knapsack.java   # prints 3
 ```
 
-Most LeetCode-style files have no `main`, so either add a small driver or just use the judge.
+The other 8 (mostly HackerRank) declare a helper class first, so copy the file to a name that matches its main class and compile it with `javac`. Most LeetCode-style files have no `main`, so either add a small driver or just use the judge.
 
 ## License
 
